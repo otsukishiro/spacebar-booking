@@ -4,7 +4,9 @@
 ใช้ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 — **ไม่มี backend**: ข้อมูลเดโมอยู่ใน `localStorage`
 กติกาธุรกิจชุดเดียวกับฐานข้อมูลใน Hackathon #2 (PostgreSQL) เพื่อให้ย้ายไปต่อ API จริงได้ตรง ๆ
 
-เว็บจริง: https://spacebar-booking.vercel.app
+เว็บจริง (Google Cloud Run): https://spacebar-115538151772.us-central1.run.app
+
+สำรอง (Vercel): https://spacebar-booking.vercel.app
 
 ## รันโปรเจกต์
 

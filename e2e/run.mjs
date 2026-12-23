@@ -61,7 +61,7 @@ for (const vp of VIEWPORTS) {
   const sunday = await page.evaluate(() => {
     const d = new Date(); d.setDate(d.getDate() + 1);
     while (d.getDay() !== 0) d.setDate(d.getDate() + 1);
-    return d.toISOString().slice(0, 10);
+    return d.toLocaleDateString("en-CA");
   });
   await page.getByLabel("วันที่", { exact: true }).fill(sunday);
   await page.getByText("ร้านปิดวันอาทิตย์").first().waitFor();
@@ -84,7 +84,7 @@ for (const vp of VIEWPORTS) {
   // 4. Book via grid (next open weekday) → result with status
   await page.getByRole("button", { name: "ดูห้องว่าง" }).click();
   await page.getByLabel("วันที่", { exact: true }).fill(await page.evaluate(() => {
-    const d = new Date(); d.setDate(d.getDate() + 3); while (d.getDay() === 0) d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10);
+    const d = new Date(); d.setDate(d.getDate() + 3); while (d.getDay() === 0) d.setDate(d.getDate() + 1); return d.toLocaleDateString("en-CA");
   }));
   await page.getByRole("button", { name: /ว่าง$/ }).first().waitFor();
   if (v === "mobile") await page.getByRole("button", { name: /^ห้อง 2/ }).click(); // rooms are tabs on small screens
@@ -135,9 +135,10 @@ for (const vp of VIEWPORTS) {
   await page.keyboard.press("Escape");
   check(v, "dialog closes with Esc", await dlg.isHidden());
 
-  // 8. Demo clock: after +1h, BK-1004 (10:00) has passed → no-show queue
+  // 8. Demo clock: move past 10:30, when BK-1004 (10:00) can be recorded as a no-show, whatever the time is now
   await page.locator("summary", { hasText: "แผงเดโม" }).click();
-  for (let i = 0; i < 4; i++) await page.getByRole("button", { name: "+1 ชม." }).click();
+  const hoursNow = await page.evaluate(() => new Date().getHours() + new Date().getMinutes() / 60);
+  for (let i = 0; i < Math.max(4, Math.ceil(10.6 - hoursNow)); i++) await page.getByRole("button", { name: "+1 ชม." }).click();
   const noShowBtn = page.getByRole("button", { name: "บันทึก no-show" }).first();
   check(v, "time travel surfaces no-show queue", await noShowBtn.isVisible().catch(() => false));
 

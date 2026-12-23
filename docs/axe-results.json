@@ -1,12 +1,7 @@
 {
-  "ranAt": "2026-12-23T08:49:08.128Z",
-  "baseUrl": "https://spacebar-booking.vercel.app",
+  "ranAt": "2026-12-23T17:04:56.995Z",
+  "baseUrl": "https://spacebar-115538151772.us-central1.run.app",
   "results": [
-    {
-      "viewport": "desktop",
-      "view": "จองห้อง",
-      "violations": []
-    },
     {
       "viewport": "mobile",
       "view": "จองห้อง",
@@ -14,11 +9,16 @@
     },
     {
       "viewport": "desktop",
+      "view": "จองห้อง",
+      "violations": []
+    },
+    {
+      "viewport": "mobile",
       "view": "ระบุเวลาเอง (ผิดกติกา)",
       "violations": []
     },
     {
-      "viewport": "mobile",
+      "viewport": "desktop",
       "view": "ระบุเวลาเอง (ผิดกติกา)",
       "violations": []
     },

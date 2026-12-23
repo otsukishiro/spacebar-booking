@@ -1,5 +1,7 @@
 # ขึ้นระบบบน Google Cloud Run
 
+เว็บจริง: https://spacebar-115538151772.us-central1.run.app
+
 ```
 ผู้ใช้ ──HTTPS──> spacebar-xxxx.run.app (Cloud Run) ──> container: Next.js
 GitHub Actions: ตรวจ → build → เทสต์ใน container → ขึ้น revision ใหม่ → ตรวจ → สลับผู้ใช้ → เทสต์เว็บจริง
@@ -36,6 +38,17 @@ bash deploy/cloudrun.sh PROJECT_ID      # เปลี่ยนเป็น Proj
 | บัญชี `spacebar-run` | ไม่มีสิทธิ์ใด ๆ | แอปถูกเจาะก็เข้าถึงอย่างอื่นใน project ไม่ได้ |
 | บัญชี `spacebar-deploy` | push image และแก้ service นี้เท่านั้น | ใช้โดย GitHub Actions |
 | Workload Identity Federation | เชื่อเฉพาะ branch `main` ของ repo นี้ | ไม่ต้องสร้างหรือเก็บ key |
+
+**ถ้า `docker push` ขึ้น `connection refused`** (เครือข่ายของ Cloud Shell เจอจริงตอนขึ้นระบบครั้งแรก) ให้สร้าง service ด้วยหน้าตัวอย่างของ Google ก่อน แล้วให้ GitHub ส่งเว็บจริงขึ้นแทนในขั้นที่ 3
+
+```bash
+gcloud run deploy spacebar --project=PROJECT_ID --region=us-central1 --quiet \
+  --image=us-docker.pkg.dev/cloudrun/container/hello \
+  --service-account=spacebar-run@PROJECT_ID.iam.gserviceaccount.com \
+  --allow-unauthenticated --cpu=1 --memory=512Mi --min-instances=0 --max-instances=2 \
+  --concurrency=80 --timeout=30 --cpu-boost \
+&& bash deploy/cloudrun.sh PROJECT_ID
+```
 
 ## 3. เปิด CI/CD
 GitHub → Settings → Secrets and variables → Actions → **Variables** → เพิ่มสองค่าที่สคริปต์พิมพ์ออกมา แล้วไปที่ Actions → CI/CD → **Run workflow**
@@ -79,7 +92,7 @@ gcloud run services update-traffic spacebar --to-revisions REVISION=100
 
 แอปล้ม Cloud Run เปิดตัวใหม่ให้เอง
 
-เลิกใช้: IAM & Admin → Settings → Shut down (ลบทั้ง project)
+เลิกใช้: `gcloud run services delete spacebar` และ `gcloud artifacts repositories delete spacebar --location us-central1` (ถ้า project นี้มีแค่ SPACEBAR จะ Shut down ทั้ง project ก็ได้)
 
 รันบนเครื่องตัวเอง: `docker build -t spacebar . && docker run --rm -p 8080:8080 spacebar` แล้วเปิด http://localhost:8080
 
@@ -90,5 +103,16 @@ gcloud run services update-traffic spacebar --to-revisions REVISION=100
 - Actions ทุกตัวตรึงด้วย commit SHA และให้สิทธิ์เท่าที่แต่ละ job ใช้
 
 ## ผลที่ทดสอบแล้ว
-- e2e ทุกชุดกับ container: ผ่าน
-- เว็บจริงบน Cloud Run: **ยังไม่ได้ทดสอบ รอขึ้นระบบ**
+ทดสอบกับ https://spacebar-115538151772.us-central1.run.app เมื่อ 24 ธ.ค. 2569 ผลดิบอยู่ใน `docs/*-results*.json` ภาพใน `docs/screenshots/`
+
+| ชุด | ครอบคลุม | ผล |
+|---|---|---|
+| `run.mjs` | จองจนจบ, หน้าการจอง, หน้าเจ้าหน้าที่ (desktop, มือถือ) | 72/72 |
+| `cases.mjs` | กติกา, สลิป, ยกเลิก, no-show, อนุมัติ, เช็กอิน | 48/48 |
+| `ux-spec.mjs` | ตรงตามสเปก UX/UI และข้อความ validation | 136/136 |
+| `axe.mjs` | accessibility | 14/14 หน้า |
+| HTTPS และ headers | HSTS, CSP, nosniff, X-Frame-Options | ครบ |
+
+Release แรกผ่าน CI/CD: [run 51387696544](https://github.com/otsukishiro/spacebar-booking/actions/runs/51387696544)
+
+ข้อควรรู้: เทสต์ใช้วันจริงของไทย ถ้ารันคร่อมเที่ยงคืนพอดีอาจล้มเพราะวันเปลี่ยนกลางทาง ให้รันใหม่
