@@ -70,7 +70,10 @@ export function validateRequest(
   ctx: RuleContext,
 ): RuleViolation[] {
   const { roomId, startAt, endAt } = request;
-  const { now, bookings, ignoreBookingId } = ctx;
+  const { bookings, ignoreBookingId } = ctx;
+  // Lead time and the 30-day window count in whole minutes, like the clock on screen. Otherwise a slot
+  // shown as free at 13:00:00 would be refused at 13:00:20.
+  const now = Math.floor(ctx.now / MINUTE) * MINUTE;
   const out: RuleViolation[] = [];
   const add = (code: RuleViolation["code"], message: string) => out.push({ code, message });
 

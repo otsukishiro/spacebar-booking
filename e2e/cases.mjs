@@ -197,6 +197,10 @@ const CASES = {
     await page.getByRole("timer").waitFor(); await page.reload();
     await page.getByRole("timer").waitFor({ timeout: 4000 });
   },
+  "ช่องแรกที่ขึ้นว่าว่าง จองได้จริงในนาทีแรกของครึ่งชั่วโมง": async (page, h) => {
+    await h.state({ clock: at(D, "13:00") + 20_000 }, "/");
+    await h.book(page, "14:00");
+  },
   "เตือนใน LINE ก่อนเริ่ม 1 ชม. ครั้งเดียว แล้วลูกค้ายืนยันได้": async (page, h) => {
     await h.state({ add: [booking()], clock: at(D, "13:05") }, "/bookings/BK-2001");
     const reminder = page.getByText(/^เตือนการจอง BK-2001/);

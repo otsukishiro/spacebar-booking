@@ -52,6 +52,16 @@ describe("validateRequest — lead time and advance window", () => {
     expect(check(req("2027-01-06", 9, 11))).toContain("LEAD_TIME");
     expect(check(req("2027-01-06", 10, 12))).toEqual([]);
   });
+  it("counts in whole minutes, so seconds never change the answer", () => {
+    const codesAt = (request: ReturnType<typeof req>, seconds: number) =>
+      codes(validateRequest(request, REGULAR, { bookings: [], now: NOW + seconds * 1000 }));
+    for (const seconds of [0, 20, 59]) {
+      expect(codesAt(req("2027-01-06", 10, 12), seconds)).toEqual([]);
+      expect(codesAt(req("2027-02-05", 9, 11), seconds)).toEqual([]);
+    }
+    expect(codesAt(req("2027-01-06", 10, 12), 60)).toContain("LEAD_TIME");
+    expect(codesAt(req("2027-02-05", 9, 11), -1)).toContain("TOO_FAR");
+  });
   it("allows at most 30 days ahead", () => {
     // "now" is 6 Jan 09:00, so the limit is 5 Feb 09:00 (same rule as the database)
     expect(check(req("2027-02-04", 10, 12))).toEqual([]);
