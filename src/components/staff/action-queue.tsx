@@ -10,13 +10,15 @@ interface Props {
   bookings: Booking[];
   customers: Customer[];
   now: number;
-  onOpen: (id: string) => void;
+  onOpen: (id: string, confirm?: "no_show") => void;
   onAction: (id: string, event: BookingEvent, success: string) => void;
 }
 
 interface Row {
   booking: Booking;
   note: string;
+  /** Forfeits the deposit, so it opens the dialog to confirm instead of acting at once. */
+  confirmNoShow?: boolean;
   primary?: { label: string; event: BookingEvent; success: string };
 }
 
@@ -35,8 +37,8 @@ function groupRows(bookings: Booking[], now: number) {
     } else if (b.status === "pending_deposit" && b.slipSubmittedAt) {
       slips.push({ booking: b, note: "ลูกค้าส่งสลิปแล้ว", primary: { label: "ยืนยันสลิป", event: { type: "verify_slip", valid: true }, success: "ยืนยันสลิปแล้ว" } });
     } else if (canMarkNoShow(b, now)) {
-      noShows.push({ booking: b, note: "เลยเวลา 30 นาทีแล้ว", primary: { label: "บันทึก no-show", event: { type: "no_show" }, success: "บันทึกไม่มาตามนัดแล้ว" } });
-    } else if (canCheckIn(b, now) && b.startAt - now <= 60 * 60_000 && b.startAt - now > -30 * 60_000) {
+      noShows.push({ booking: b, note: "เลยเวลา 30 นาทีแล้ว", confirmNoShow: true });
+    } else if (canCheckIn(b, now)) {
       arrivals.push({ booking: b, note: b.status === "customer_confirmed" ? "ลูกค้ายืนยันแล้วว่าจะมา" : "ถึงเวลานัดเร็วๆ นี้", primary: { label: "เช็กอิน", event: { type: "check_in" }, success: "เช็กอินแล้ว" } });
     }
   }
@@ -56,14 +58,14 @@ export function ActionQueue({ bookings, customers, now, onOpen, onAction }: Prop
     <section aria-labelledby="queue-title" className="rounded-2xl border border-line bg-surface p-4">
       <h2 id="queue-title" className="text-lg font-bold">งานที่ต้องจัดการ ({total})</h2>
       {total === 0 ? (
-        <p className="mt-2 text-muted">ไม่มีงานค้าง 🎉 ลองเลื่อนเวลาเดโมที่แผงด้านบนเพื่อดูสถานการณ์อื่น</p>
+        <p className="mt-2 text-muted">ไม่มีงานค้าง ลองเลื่อนเวลาเดโมที่แผงด้านบนเพื่อดูสถานการณ์อื่น</p>
       ) : (
         <div className="mt-2 space-y-4">
           {groups.filter((g) => g.rows.length > 0).map((g) => (
             <div key={g.key}>
               <h3 className="text-sm font-bold text-muted">{g.title} ({g.rows.length})</h3>
               <ul className="mt-1 divide-y divide-line">
-                {g.rows.map(({ booking: b, note, primary }) => (
+                {g.rows.map(({ booking: b, note, primary, confirmNoShow }) => (
                   <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                     <button type="button" onClick={() => onOpen(b.id)} className="min-w-0 text-left">
                       <span className="block font-semibold">{b.id} · {customers.find((c) => c.id === b.customerId)?.name} · {ROOMS.find((r) => r.id === b.roomId)?.name}</span>
@@ -71,6 +73,7 @@ export function ActionQueue({ bookings, customers, now, onOpen, onAction }: Prop
                     </button>
                     <div className="flex gap-2">
                       {primary && <Button size="sm" variant="primary" onClick={() => onAction(b.id, primary.event, primary.success)}>{primary.label}</Button>}
+                      {confirmNoShow && <Button size="sm" variant="danger" onClick={() => onOpen(b.id, "no_show")}>บันทึก no-show</Button>}
                       <Button size="sm" onClick={() => onOpen(b.id)}>รายละเอียด</Button>
                     </div>
                   </li>

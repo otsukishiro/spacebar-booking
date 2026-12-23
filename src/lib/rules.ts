@@ -31,9 +31,9 @@ export function noShowCount(customerId: string, bookings: Booking[], now: number
   ).length;
 }
 
-/** Non-members with 2 no-shows in 90 days need staff review before a booking is accepted. */
+/** Any customer with 2 no-shows in 90 days needs staff review before a booking is accepted. */
 export function isFlagged(customer: Customer, bookings: Booking[], now: number): boolean {
-  return customer.type !== "member" && noShowCount(customer.id, bookings, now) >= RULES.noShowThreshold;
+  return noShowCount(customer.id, bookings, now) >= RULES.noShowThreshold;
 }
 
 /** Last calendar day inside the 30-day booking window. */

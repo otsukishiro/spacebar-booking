@@ -43,14 +43,14 @@ export function DatePicker({ value, now, onChange }: Props) {
       <p id="date-help" className={`mt-1 text-sm ${message ? "font-semibold text-busy" : "text-muted"}`} role={message ? "alert" : undefined}>
         {message ?? formatDayLong(value)}
       </p>
-      <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="เลือกวันด่วน">
+      <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="เลือกวันด่วน">
         {quick.map((d) => (
           <button
             key={d}
             type="button"
             onClick={() => onChange(d)}
             aria-pressed={d === value}
-            className={`min-h-9 rounded-full border px-3 text-sm font-semibold ${d === value ? "border-brand bg-brand text-white" : "border-line bg-surface hover:bg-neutral-soft"}`}
+            className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold ${d === value ? "border-brand bg-brand text-white" : "border-line bg-surface hover:bg-neutral-soft"}`}
           >
             {d === today ? "วันนี้" : formatDayShort(d)}
           </button>

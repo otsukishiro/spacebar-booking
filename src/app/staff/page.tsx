@@ -7,7 +7,8 @@ import { ScheduleGrid, ScheduleList } from "@/components/staff/schedule";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
 import { isFlagged, noShowCount } from "@/lib/rules";
-import { addDays, atLocal, dateKey, formatDayLong } from "@/lib/time";
+import { addDays, atLocal, dateKey, formatDayLong, weekdayOf } from "@/lib/time";
+import { RULES } from "@/lib/constants";
 import type { Actor } from "@/lib/types";
 import type { BookingEvent } from "@/lib/workflow";
 import { useStore } from "@/store/booking-store";
@@ -18,6 +19,8 @@ export default function StaffPage() {
   const [dayOverride, setDay] = useState<string | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
 
+  const [confirmNoShow, setConfirmNoShow] = useState(false);
+
   const today = dateKey(now);
   const day = dayOverride ?? today;
 
@@ -27,6 +30,11 @@ export default function StaffPage() {
   );
   const flagged = customers.filter((c) => isFlagged(c, bookings, now));
   const open = bookings.find((b) => b.id === openId) ?? null;
+
+  function openBooking(id: string, confirm?: "no_show") {
+    setConfirmNoShow(confirm === "no_show");
+    setOpenId(id);
+  }
 
   function handleAction(id: string, event: BookingEvent, success: string) {
     const actor: Actor = role;
@@ -62,7 +70,7 @@ export default function StaffPage() {
         ))}
       </ul>
 
-      <ActionQueue bookings={bookings} customers={customers} now={now} onOpen={setOpenId} onAction={handleAction} />
+      <ActionQueue bookings={bookings} customers={customers} now={now} onOpen={openBooking} onAction={handleAction} />
 
       <section aria-labelledby="schedule-title" className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -73,8 +81,9 @@ export default function StaffPage() {
             <Button size="sm" onClick={() => setDay(addDays(day, 1))} aria-label="วันถัดไป">→</Button>
           </div>
         </div>
-        <ScheduleGrid day={day} bookings={dayBookings} customers={customers} now={now} onOpen={setOpenId} />
-        <ScheduleList day={day} bookings={dayBookings} customers={customers} onOpen={setOpenId} />
+        {weekdayOf(day) === RULES.closedWeekday && <p className="rounded-lg bg-warn-soft px-3 py-2 font-semibold text-warn">ร้านปิดวันอาทิตย์</p>}
+        <ScheduleGrid day={day} bookings={dayBookings} customers={customers} now={now} onOpen={openBooking} />
+        <ScheduleList day={day} bookings={dayBookings} customers={customers} onOpen={openBooking} />
       </section>
 
       <section aria-labelledby="flag-title" className="rounded-2xl border border-line bg-surface p-4">
@@ -93,6 +102,8 @@ export default function StaffPage() {
       </section>
 
       <StaffBookingDialog
+        key={`${openId}-${confirmNoShow}`}
+        startWith={confirmNoShow ? "no_show" : null}
         booking={open}
         customer={customers.find((c) => c.id === open?.customerId)}
         bookings={bookings}

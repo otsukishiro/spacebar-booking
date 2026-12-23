@@ -48,10 +48,10 @@ describe("createBooking", () => {
     expect(b.status).toBe("pending_approval");
     expect(b.requiresStaffReview).toBe(true);
   });
-  it("does not flag members even with no-shows", () => {
+  it("flags members too: the rule covers every customer", () => {
     const seed = buildSeed(NOW);
     const asMember = { ...customer("c-bank"), type: "member" as const };
-    expect(isFlagged(asMember, seed.bookings, NOW)).toBe(false);
+    expect(isFlagged(asMember, seed.bookings, NOW)).toBe(true);
   });
   it("returns every violation when the request is invalid", () => {
     const r = createBooking(req("2027-01-10", 7, 12), REGULAR, [], NOW);
@@ -103,6 +103,10 @@ describe("approvals", () => {
     expect(approved.status).toBe("pending_deposit");
     expect(approved.depositDueAt).toBe(NOW + 30 * MINUTE);
   });
+  it("cannot approve a booking whose start time has passed", () => {
+    const b = make(CORPORATE, req("2027-01-08", 9, 15));
+    expect(run(b, { type: "approve", approve: true }, b.startAt, "owner", CORPORATE).ok).toBe(false);
+  });
   it("staff can approve a flagged customer and can reject", () => {
     const seed = buildSeed(NOW);
     const b = make(customer("c-bank"), req("2027-01-09", 10, 12, 2), seed.bookings);
@@ -135,6 +139,10 @@ describe("cancel and reschedule", () => {
     expect(run(b, { type: "reschedule", ...req("2027-01-09", 14, 17, 2) }, NOW, "customer").ok).toBe(false);
     expect(run(b, { type: "reschedule", ...req("2027-01-09", 14, 16, 2) }, start - 3 * 60 * MINUTE, "customer").ok).toBe(false);
   });
+  it("refuses a reschedule to the same room and time", () => {
+    const b = confirmed();
+    expect(run(b, { type: "reschedule", ...req("2027-01-08", 10, 12) }, NOW, "customer").ok).toBe(false);
+  });
   it("refuses a reschedule that clashes with another booking", () => {
     const other = { ...make(MEMBER, req("2027-01-09", 14, 16, 2)), id: "BK-9" };
     const b = confirmed();
@@ -149,6 +157,10 @@ describe("check-in, no-show and waiver", () => {
   it("checks in within the 30-minute grace period and completes", () => {
     const b = ok(ok(confirmed(), { type: "check_in" }, start + 10 * MINUTE), { type: "complete" }, start + 2 * 60 * MINUTE);
     expect(b.status).toBe("completed");
+  });
+  it("opens check-in one hour before the start", () => {
+    expect(run(confirmed(), { type: "check_in" }, start - 61 * MINUTE).ok).toBe(false);
+    expect(run(confirmed(), { type: "check_in" }, start - 60 * MINUTE).ok).toBe(true);
   });
   it("refuses check-in after the grace period", () => {
     expect(run(confirmed(), { type: "check_in" }, start + 31 * MINUTE).ok).toBe(false);

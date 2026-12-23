@@ -4,7 +4,7 @@ import { ROOMS } from "@/lib/constants";
 import { holdsRoom } from "@/lib/rules";
 import { MINUTE, atLocal, formatClock, formatRange } from "@/lib/time";
 import type { Booking, Customer } from "@/lib/types";
-import { StatusBadge } from "@/components/status/status-badge";
+import { STATUS_META, StatusBadge } from "@/components/status/status-badge";
 
 const GRID_START = 8;
 const GRID_END = 20;
@@ -72,10 +72,11 @@ export function ScheduleGrid({ day, bookings, customers, now, onOpen }: Props) {
                     onClick={() => onOpen(b.id)}
                     style={{ top, height }}
                     className={`absolute inset-x-1 overflow-hidden rounded-md border-2 px-1.5 py-0.5 text-left text-xs leading-tight hover:shadow-md ${BAR[b.status] ?? BAR.completed}`}
-                    aria-label={`${room.name} ${formatRange(b.startAt, b.endAt)} ${who} สถานะ ${b.status}`}
                   >
-                    <span className="block font-bold">{formatClock(b.startAt)} {who}</span>
-                    <span className="block truncate">{b.id}</span>
+                    <span className="sr-only">{room.name} </span>
+                    <span className="block font-bold">{formatClock(b.startAt)} {who} </span>
+                    <span className="block truncate">{STATUS_META[b.status].label}</span>
+                    <span className="sr-only"> ถึง {formatClock(b.endAt)} {b.id}</span>
                   </button>
                 );
               })}

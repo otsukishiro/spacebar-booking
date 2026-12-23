@@ -29,9 +29,9 @@ export function RescheduleDialog({ open, booking, customer, bookings, now, onClo
   const free = useMemo(
     () =>
       status === "open"
-        ? slotsForRoom(roomId, day, minutes, customer, { bookings, now, ignoreBookingId: booking.id }).filter((s) => s.available)
+        ? slotsForRoom(roomId, day, minutes, customer, { bookings, now, ignoreBookingId: booking.id }).filter((s) => s.available && !(roomId === booking.roomId && s.startAt === booking.startAt))
         : [],
-    [status, roomId, day, minutes, customer, bookings, now, booking.id],
+    [status, roomId, day, minutes, customer, bookings, now, booking.id, booking.roomId, booking.startAt],
   );
   const valid = startAt !== "" && free.some((s) => s.startAt === startAt);
 

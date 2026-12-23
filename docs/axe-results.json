@@ -1,0 +1,76 @@
+{
+  "ranAt": "2026-12-23T05:28:36.293Z",
+  "baseUrl": "https://spacebar-booking.vercel.app",
+  "results": [
+    {
+      "viewport": "mobile",
+      "view": "จองห้อง",
+      "violations": []
+    },
+    {
+      "viewport": "desktop",
+      "view": "จองห้อง",
+      "violations": []
+    },
+    {
+      "viewport": "mobile",
+      "view": "ระบุเวลาเอง (ผิดกติกา)",
+      "violations": []
+    },
+    {
+      "viewport": "desktop",
+      "view": "ระบุเวลาเอง (ผิดกติกา)",
+      "violations": []
+    },
+    {
+      "viewport": "mobile",
+      "view": "การจองของฉัน",
+      "violations": []
+    },
+    {
+      "viewport": "desktop",
+      "view": "การจองของฉัน",
+      "violations": []
+    },
+    {
+      "viewport": "mobile",
+      "view": "รอมัดจำ",
+      "violations": []
+    },
+    {
+      "viewport": "desktop",
+      "view": "รอมัดจำ",
+      "violations": []
+    },
+    {
+      "viewport": "mobile",
+      "view": "dialog เลื่อน",
+      "violations": []
+    },
+    {
+      "viewport": "desktop",
+      "view": "dialog เลื่อน",
+      "violations": []
+    },
+    {
+      "viewport": "mobile",
+      "view": "เจ้าหน้าที่",
+      "violations": []
+    },
+    {
+      "viewport": "desktop",
+      "view": "เจ้าหน้าที่",
+      "violations": []
+    },
+    {
+      "viewport": "mobile",
+      "view": "dialog ยืนยันยกเลิก",
+      "violations": []
+    },
+    {
+      "viewport": "desktop",
+      "view": "dialog ยืนยันยกเลิก",
+      "violations": []
+    }
+  ]
+}

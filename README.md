@@ -4,6 +4,8 @@
 ใช้ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 — **ไม่มี backend**: ข้อมูลเดโมอยู่ใน `localStorage`
 กติกาธุรกิจชุดเดียวกับฐานข้อมูลใน Hackathon #2 (PostgreSQL) เพื่อให้ย้ายไปต่อ API จริงได้ตรง ๆ
 
+เว็บจริง: https://spacebar-booking.vercel.app
+
 ## รันโปรเจกต์
 
 ```bash
@@ -11,7 +13,7 @@ npm install
 npm run dev          # http://localhost:3000
 npm test             # unit test (Vitest) ของกติกาและ workflow
 npm run build && npm start -- -p 3100
-BASE_URL=http://localhost:3100 npm run e2e   # ทดสอบ desktop 1280×800 + mobile 390×844 พร้อมบันทึกภาพ
+BASE_URL=http://localhost:3100 npm run e2e   # ทุกชุดในเบราว์เซอร์ + axe (desktop 1280×800, mobile 390×844)
 ```
 
 ## หน้าจอ
@@ -41,7 +43,10 @@ BASE_URL=http://localhost:3100 npm run e2e   # ทดสอบ desktop 1280×800
 ## ข้อสมมติ / ยังรอเจ้าของร้านยืนยัน
 
 - **ราคา 300฿/ชม. เป็นค่าตัวอย่าง** (ใน requirement ยังไม่ได้กำหนด) — แก้ที่ `RULES.pricePerHour` และข้อความ "รอเจ้าของร้านยืนยัน" แสดงใน UI
+- **เช็กอินได้ตั้งแต่ 60 นาทีก่อนเวลาเริ่ม เป็นข้อสมมติ** (requirement ไม่ได้ระบุ) — แก้ที่ `RULES.checkInOpensMinutes`
 - ไม่ระบุความจุห้อง/ระดับสมาชิก/กติกาองค์กรเพิ่ม เพราะยังไม่มีใน requirement
+- ไม่มีระบบล็อกอิน: การสลับผู้ใช้/บทบาทในแผงเดโมเป็นการจำลอง ไม่ใช่การควบคุมสิทธิ์จริง
+- สคริปต์ e2e อ้าง path ของ Playwright/Chromium ในเครื่องที่ใช้พัฒนา ถ้ารันที่อื่นต้องแก้ path สองจุดต้นไฟล์
 - การชำระเงิน, QR PromptPay, LINE OA เป็นการจำลอง ไม่มีการเรียกระบบจริง
 - เวลาทั้งหมดคำนวณเป็น Asia/Bangkok (UTC+7) ไม่ขึ้นกับ time zone ของเครื่อง
 

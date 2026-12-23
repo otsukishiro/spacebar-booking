@@ -127,9 +127,14 @@ export function canMarkNoShow(booking: Booking, now: number): boolean {
   );
 }
 
+export function checkInOpensAt(booking: Booking): number {
+  return booking.startAt - RULES.checkInOpensMinutes * MINUTE;
+}
+
 export function canCheckIn(booking: Booking, now: number): boolean {
   return (
     (booking.status === "confirmed" || booking.status === "customer_confirmed") &&
+    now >= checkInOpensAt(booking) &&
     now <= noShowAllowedAt(booking)
   );
 }
@@ -213,9 +218,10 @@ export function applyEvent(booking: Booking, event: BookingEvent, ctx: EventCont
         const next = move(booking, "rejected", actor, now, { depositStatus: "void" });
         return { ok: true, booking: withMessage(next, now, `ขออภัย คำขอจอง ${booking.id} ไม่ได้รับการอนุมัติ`) };
       }
+      if (now >= booking.startAt) return fail("เลยเวลาเริ่มของการจองนี้แล้ว อนุมัติไม่ได้");
       const needsDeposit = booking.depositAmount > 0;
       const next = needsDeposit
-        ? move(booking, "pending_deposit", actor, now, { depositDueAt: now + RULES.slipHoldMinutes * MINUTE })
+        ? move(booking, "pending_deposit", actor, now, { depositDueAt: Math.min(now + RULES.slipHoldMinutes * MINUTE, booking.startAt) })
         : move(booking, "confirmed", actor, now, { depositStatus: "not_required" });
       return { ok: true, booking: withMessage(next, now, statusMessage(next)) };
     }
@@ -228,8 +234,12 @@ export function applyEvent(booking: Booking, event: BookingEvent, ctx: EventCont
     case "check_in": {
       if (!isStaff) return fail("เฉพาะพนักงานเท่านั้น");
       if (!canCheckIn(booking, now)) {
+        const awaitingVisit = booking.status === "confirmed" || booking.status === "customer_confirmed";
+        if (awaitingVisit && now < checkInOpensAt(booking)) {
+          return fail(`เช็กอินได้ตั้งแต่ ${RULES.checkInOpensMinutes} นาทีก่อนเวลาเริ่ม`);
+        }
         return fail(
-          booking.status === "confirmed" || booking.status === "customer_confirmed"
+          awaitingVisit
             ? `เลย ${RULES.noShowGraceMinutes} นาทีหลังเวลาเริ่มแล้ว ต้องบันทึกเป็น no-show`
             : "เช็กอินได้เฉพาะการจองที่ยืนยันแล้ว",
         );
@@ -294,6 +304,7 @@ export function applyEvent(booking: Booking, event: BookingEvent, ctx: EventCont
       if (!canReschedule(booking, now)) {
         return fail(`เลื่อนได้ก่อนเวลาเริ่มอย่างน้อย ${RULES.freeCancelMinutes / 60} ชั่วโมงเท่านั้น`);
       }
+      if (event.roomId === booking.roomId && event.startAt === booking.startAt) return fail("เป็นห้องและเวลาเดิม กรุณาเลือกเวลาใหม่");
       const duration = booking.endAt - booking.startAt;
       if (event.endAt - event.startAt !== duration) return fail("การเลื่อนต้องใช้ระยะเวลาเท่าเดิม");
       const violations = validateRequest(

@@ -16,7 +16,7 @@ import { useStore } from "@/store/booking-store";
 
 export default function BookingDetailPage({ params }: PageProps<"/bookings/[id]">) {
   const { id } = use(params);
-  const { ready, now, bookings, customers, act } = useStore();
+  const { ready, now, bookings, customers, currentCustomer, act } = useStore();
   const notify = useToast();
   const [cancelOpen, setCancelOpen] = useState(false);
   const [moveOpen, setMoveOpen] = useState(false);
@@ -29,6 +29,16 @@ export default function BookingDetailPage({ params }: PageProps<"/bookings/[id]"
     return (
       <div className="rounded-2xl border border-dashed border-line bg-surface p-8 text-center">
         <h1 className="text-xl font-bold">ไม่พบการจอง {id}</h1>
+        <Link href="/bookings" className="mt-3 inline-block font-semibold text-brand-strong underline">กลับไปการจองของฉัน</Link>
+      </div>
+    );
+  }
+
+  if (booking.customerId !== currentCustomer.id) {
+    return (
+      <div className="rounded-2xl border border-dashed border-line bg-surface p-8 text-center">
+        <h1 className="text-xl font-bold">การจองนี้เป็นของผู้ใช้อื่น</h1>
+        <p className="mt-1 text-muted">ตอนนี้คุณใช้งานเป็น {currentCustomer.name} เปลี่ยนผู้ใช้ได้ที่แผงเดโมด้านบน</p>
         <Link href="/bookings" className="mt-3 inline-block font-semibold text-brand-strong underline">กลับไปการจองของฉัน</Link>
       </div>
     );

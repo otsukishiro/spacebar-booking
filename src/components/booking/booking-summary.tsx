@@ -17,6 +17,8 @@ interface Props {
   bookings: Booking[];
   now: number;
   submitting: boolean;
+  /** The typed time breaks a rule: hide the price and explain instead of offering to submit. */
+  invalid: boolean;
   onSubmit: () => void;
   onClear: () => void;
 }
@@ -29,12 +31,12 @@ export function expectedOutcome(customer: Customer, minutes: number, bookings: B
   return `ห้องถูกกันไว้ ${RULES.slipHoldMinutes} นาที เพื่อรอสลิปมัดจำ`;
 }
 
-export function BookingSummary({ selection, customer, bookings, now, submitting, onSubmit, onClear }: Props) {
-  if (!selection) {
+export function BookingSummary({ selection, customer, bookings, now, submitting, invalid, onSubmit, onClear }: Props) {
+  if (!selection || invalid) {
     return (
       <section aria-labelledby="summary-title" className="rounded-2xl border border-dashed border-line bg-surface p-5">
         <h2 id="summary-title" className="text-lg font-bold">สรุปการจอง</h2>
-        <p className="mt-2 text-muted">เลือกห้องและเวลาที่ว่างจากตารางด้านซ้าย รายละเอียดราคาและเงื่อนไขจะแสดงที่นี่</p>
+        <p className="mt-2 text-muted">{invalid ? "เวลาที่กรอกยังจองไม่ได้ แก้ตามรายการสีแดงแล้วราคาและปุ่มส่งคำขอจะแสดงที่นี่" : "เลือกเวลาเริ่มที่ว่าง แล้วราคา มัดจำ และเงื่อนไขจะแสดงที่นี่"}</p>
       </section>
     );
   }

@@ -28,6 +28,15 @@ export const SLOT_REASON_TEXT: Record<SlotReason, string> = {
   too_far: "เกิน 30 วัน",
 };
 
+/** Short enough to print inside a slot, so touch users see the reason without a tooltip. */
+export const SLOT_REASON_SHORT: Record<SlotReason, string> = {
+  booked: "ติดจอง",
+  buffer: "พักห้อง",
+  closing: "ใกล้ปิด",
+  too_soon: "ไม่ทัน",
+  too_far: "ไกลไป",
+};
+
 /** Every start time of the day (08:00, 08:30 … 19:30). */
 export function slotStarts(day: string): number[] {
   const first = atLocal(day, 0) + RULES.openMinutes * MINUTE;

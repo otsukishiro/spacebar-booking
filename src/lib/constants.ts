@@ -21,6 +21,8 @@ export const RULES = {
   freeCancelMinutes: 240,
   slipHoldMinutes: 30,
   noShowGraceMinutes: 30,
+  /** ASSUMPTION: Hackathon #1 did not say how early staff may check a customer in. */
+  checkInOpensMinutes: 60,
   noShowThreshold: 2,
   noShowWindowDays: 90,
   /** PLACEHOLDER: pricing was not defined in Hackathon #1. Owner must confirm. */

@@ -9,8 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "e2e": "node e2e/run.mjs",
-    "e2e:spec": "node e2e/ux-spec.mjs"
+    "e2e": "bash e2e/all.sh"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -23,6 +22,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.4.0",
+    "axe-core": "^4.14.1",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",

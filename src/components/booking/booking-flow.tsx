@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { RULES, ROOMS } from "@/lib/constants";
 import type { Slot } from "@/lib/availability";
 import { formatBaht } from "@/lib/pricing";
-import { dayStatus } from "@/lib/rules";
+import { dayStatus, validateRequest } from "@/lib/rules";
 import { MINUTE, addDays, dateKey, formatBookingWhen, formatRange, localParts, weekdayOf } from "@/lib/time";
 import type { Booking, Room, RuleViolation } from "@/lib/types";
 import { useStore } from "@/store/booking-store";
@@ -32,7 +32,7 @@ const FLOW_STEPS = ["เลือกห้องและเวลา", "ส่�
 
 function Stepper({ current }: { current: 0 | 1 | 2 }) {
   return (
-    <ol className="flex flex-wrap gap-x-6 gap-y-1 text-sm" aria-label="ขั้นตอนการจอง">
+    <ol className="flex gap-x-3 text-sm sm:gap-x-6" aria-label="ขั้นตอนการจอง">
       {FLOW_STEPS.map((label, i) => (
         <li key={label} aria-current={i === current ? "step" : undefined} className={`flex items-center gap-2 ${i === current ? "font-bold text-brand-strong" : i < current ? "text-free" : "text-muted"}`}>
           <span aria-hidden className={`grid h-6 w-6 place-items-center rounded-full text-xs font-bold ${i === current ? "bg-brand text-white" : i < current ? "bg-free-soft" : "bg-neutral-soft"}`}>
@@ -45,9 +45,18 @@ function Stepper({ current }: { current: 0 | 1 | 2 }) {
   );
 }
 
+/** Remounts per customer, so nothing picked by one profile leaks into another. */
 export function BookingFlow() {
-  const { ready, now, currentCustomer, bookings, submitBooking } = useStore();
+  const { currentCustomer } = useStore();
+  return <BookingFlowForCustomer key={currentCustomer.id} />;
+}
+
+function BookingFlowForCustomer() {
+  const { ready, now: preciseNow, currentCustomer, bookings, submitBooking } = useStore();
   const notify = useToast();
+
+  // Rules work in minutes: rounding avoids recomputing 96 slots every second.
+  const now = Math.floor(preciseNow / MINUTE) * MINUTE;
 
   const [day, setDay] = useState<string | null>(null);
   const [duration, setDuration] = useState(120);
@@ -87,6 +96,11 @@ export function BookingFlow() {
     return { room: ROOMS.find((r) => r.id === req.roomId)!, startAt: req.startAt, endAt: req.endAt };
   }, [mode, picked, manual, effectiveDay]);
 
+  const invalid =
+    mode === "manual" &&
+    selection !== null &&
+    validateRequest({ roomId: selection.room.id, startAt: selection.startAt, endAt: selection.endAt }, currentCustomer, { bookings, now }).length > 0;
+
   function changeDay(next: string) {
     setDay(next);
     setPicked(null);
@@ -112,7 +126,7 @@ export function BookingFlow() {
         notify("success", `ส่งคำขอจอง ${outcome.booking.id} แล้ว`);
       } else {
         setErrors(outcome.violations);
-        notify("error", "จองไม่ได้ กรุณาตรวจสอบเงื่อนไขด้านล่าง");
+        notify("error", "จองไม่ได้ กรุณาดูเหตุผลเหนือสรุปการจอง");
       }
     }, 600);
   }
@@ -134,7 +148,7 @@ export function BookingFlow() {
 
         <section aria-label="ตัวกรองการค้นหา" className="grid gap-5 rounded-2xl border border-line bg-surface p-4 sm:grid-cols-2">
           {effectiveDay && <DatePicker value={effectiveDay} now={now} onChange={changeDay} />}
-          <DurationPicker value={effectiveDuration} customer={currentCustomer} onChange={changeDuration} />
+          {mode === "grid" && <DurationPicker value={effectiveDuration} customer={currentCustomer} onChange={changeDuration} />}
         </section>
 
         <div role="group" aria-label="วิธีเลือกเวลา" className="flex gap-2">
@@ -150,17 +164,6 @@ export function BookingFlow() {
             </button>
           ))}
         </div>
-
-        {errors.length > 0 && (
-          <div role="alert" className="rounded-xl border-2 border-busy bg-busy-soft p-4 text-busy">
-            <p className="font-bold">จองไม่ได้ เพราะ:</p>
-            <ul className="mt-1 list-disc pl-5">
-              {errors.map((e) => (
-                <li key={e.code}>{e.message}</li>
-              ))}
-            </ul>
-          </div>
-        )}
 
         {effectiveDay && mode === "manual" && (
           <ManualBooking day={effectiveDay} value={manual} customer={currentCustomer} bookings={bookings} now={now} onChange={(v) => { setManual(v); setErrors([]); }} />
@@ -189,23 +192,34 @@ export function BookingFlow() {
         )}
       </div>
 
-      <aside id="summary" className="lg:sticky lg:top-4 lg:self-start" aria-label="สรุปการจอง">
+      <aside id="summary" className="lg:sticky lg:top-4 lg:self-start" aria-label="สรุปและส่งคำขอ">
+        {errors.length > 0 && (
+          <div role="alert" className="mb-3 rounded-xl border-2 border-busy bg-busy-soft p-4 text-busy">
+            <p className="font-bold">จองไม่ได้ เพราะ:</p>
+            <ul className="mt-1 list-disc pl-5">
+              {errors.map((e) => (
+                <li key={e.code}>{e.message}</li>
+              ))}
+            </ul>
+          </div>
+        )}
         <BookingSummary
           selection={selection}
           customer={currentCustomer}
           bookings={bookings}
           now={now}
           submitting={submitting}
+          invalid={invalid}
           onSubmit={submit}
           onClear={() => { setPicked(null); }}
         />
       </aside>
 
-      {selection && !submitting && (
+      {selection && !invalid && !submitting && (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface px-4 py-3 shadow-[0_-4px_12px_rgb(0_0_0/0.08)] lg:hidden">
           <a href="#summary" className="flex min-h-11 items-center justify-between gap-3 rounded-lg bg-brand px-4 font-semibold text-white">
             <span className="truncate text-sm">{selection.room.name} · {formatRange(selection.startAt, selection.endAt)}</span>
-            <span className="shrink-0 text-sm">ส่งคำขอ →</span>
+            <span className="shrink-0 text-sm">ดูสรุป →</span>
           </a>
         </div>
       )}
@@ -216,8 +230,8 @@ export function BookingFlow() {
 function GridSkeleton() {
   return (
     <div role="status" aria-label="กำลังโหลดห้องว่าง" className="grid animate-pulse gap-4 lg:grid-cols-2">
-      {ROOMS.map((r) => (
-        <div key={r.id} className="rounded-xl border border-line bg-surface p-3">
+      {ROOMS.map((r, i) => (
+        <div key={r.id} className={`${i > 0 ? "max-lg:hidden " : ""}rounded-xl border border-line bg-surface p-3`}>
           <div className="h-5 w-20 rounded bg-neutral-soft" />
           <div className="mt-3 grid grid-cols-4 gap-1.5 sm:grid-cols-6">
             {Array.from({ length: 12 }, (_, i) => (
@@ -257,6 +271,14 @@ function EmptyDay({ status, day, onJump }: { status: "closed_day" | "past" | "to
 function ResultCard({ booking, onAgain }: { booking: Booking; onAgain: () => void }) {
   const { currentCustomer } = useStore();
   const meta = STATUS_META[booking.status];
+  const titleRef = useRef<HTMLHeadingElement>(null);
+
+  // Bring the outcome into view and announce it (the button that was pressed is gone).
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    titleRef.current?.focus({ preventScroll: true });
+  }, []);
+
   const nextStep =
     booking.status === "pending_deposit"
       ? `โอนมัดจำ ${formatBaht(booking.depositAmount)} ผ่าน PromptPay แล้วแนบสลิปภายใน ${RULES.slipHoldMinutes} นาที`
@@ -271,7 +293,7 @@ function ResultCard({ booking, onAgain }: { booking: Booking; onAgain: () => voi
       <Stepper current={2} />
       <section aria-labelledby="result-title" className="rounded-2xl border-2 border-free bg-surface p-6">
         <p className="text-sm font-semibold text-free">✓ ส่งคำขอสำเร็จ</p>
-        <h1 id="result-title" className="mt-1 text-2xl font-extrabold">การจอง {booking.id}</h1>
+        <h1 id="result-title" ref={titleRef} tabIndex={-1} className="outline-none mt-1 text-2xl font-extrabold">การจอง {booking.id}</h1>
         <p className="mt-3 flex flex-wrap items-center gap-2">
           <StatusBadge status={booking.status} />
           <span className="text-muted">{meta.hint}</span>

@@ -1,0 +1,260 @@
+{
+  "ranAt": "2026-12-23T05:28:49.177Z",
+  "baseUrl": "https://spacebar-booking.vercel.app",
+  "passed": 42,
+  "total": 42,
+  "results": [
+    {
+      "viewport": "desktop",
+      "name": "ไม่ส่งสลิปใน 30 นาที → หมดอายุ ห้องว่างอีกครั้ง",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "แนบไฟล์ที่ไม่ใช่ภาพ → ไม่ให้ส่ง",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "ยกเลิกก่อน 4 ชม. (จ่ายแล้ว) → คืนมัดจำ",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "สลิปไม่ถูกต้อง → ลูกค้าเห็นคำเตือนและส่งใหม่ได้",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "ยกเลิกน้อยกว่า 4 ชม. → ริบมัดจำ และเลื่อนไม่ได้",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "เช็กอิน → จบการใช้งาน",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "เช็กอินล่วงหน้าข้ามวันไม่ได้ และบอกเหตุผล",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "no-show ก่อนครบ 30 นาทีกดไม่ได้ และบอกเวลาที่กดได้",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "พนักงานยกเลิกต้องยืนยันและเห็นผลต่อมัดจำ",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "องค์กรเกิน 4 ชม.: พนักงานกดอนุมัติไม่ได้ เจ้าของอนุมัติได้",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "no-show ต้องยืนยันก่อน → ริบมัดจำ → เจ้าของยกเว้นได้",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "ไม่อนุมัติคำขอ → ลูกค้าเห็นผล",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "กรอกเวลาผิดกติกา → ไม่แสดงราคา และปุ่มส่งปิด",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "ลูกค้า no-show 2 ครั้งจองใหม่ → รอพนักงานตรวจ",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "องค์กรจอง 6 ชม. → รอเจ้าของอนุมัติ",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "ดูการจองของคนอื่นไม่ได้",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "เปิดสองแท็บ (ลูกค้า + พนักงาน) ข้อมูลตรงกัน",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "เปลี่ยนผู้ใช้แล้วเวลาที่เลือกค้างถูกล้าง",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "จองแล้วช่องนั้นไม่ว่างสำหรับลูกค้าคนอื่น",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "แนบไฟล์ที่ไม่ใช่ภาพ → ไม่ให้ส่ง",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "รีเฟรชแล้วข้อมูลยังอยู่",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "ไม่ส่งสลิปใน 30 นาที → หมดอายุ ห้องว่างอีกครั้ง",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "สลิปไม่ถูกต้อง → ลูกค้าเห็นคำเตือนและส่งใหม่ได้",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "ส่งคำขอแล้วเห็นผลลัพธ์ทันทีโดยไม่ต้องเลื่อนจอ",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "ยกเลิกก่อน 4 ชม. (จ่ายแล้ว) → คืนมัดจำ",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "ยกเลิกน้อยกว่า 4 ชม. → ริบมัดจำ และเลื่อนไม่ได้",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "เช็กอิน → จบการใช้งาน",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "เช็กอินล่วงหน้าข้ามวันไม่ได้ และบอกเหตุผล",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "no-show ก่อนครบ 30 นาทีกดไม่ได้ และบอกเวลาที่กดได้",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "พนักงานยกเลิกต้องยืนยันและเห็นผลต่อมัดจำ",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "องค์กรเกิน 4 ชม.: พนักงานกดอนุมัติไม่ได้ เจ้าของอนุมัติได้",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "no-show ต้องยืนยันก่อน → ริบมัดจำ → เจ้าของยกเว้นได้",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "ไม่อนุมัติคำขอ → ลูกค้าเห็นผล",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "กรอกเวลาผิดกติกา → ไม่แสดงราคา และปุ่มส่งปิด",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "ลูกค้า no-show 2 ครั้งจองใหม่ → รอพนักงานตรวจ",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "องค์กรจอง 6 ชม. → รอเจ้าของอนุมัติ",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "ดูการจองของคนอื่นไม่ได้",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "เปลี่ยนผู้ใช้แล้วเวลาที่เลือกค้างถูกล้าง",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "เปิดสองแท็บ (ลูกค้า + พนักงาน) ข้อมูลตรงกัน",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "จองแล้วช่องนั้นไม่ว่างสำหรับลูกค้าคนอื่น",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "รีเฟรชแล้วข้อมูลยังอยู่",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "ส่งคำขอแล้วเห็นผลลัพธ์ทันทีโดยไม่ต้องเลื่อนจอ",
+      "pass": true,
+      "error": ""
+    }
+  ]
+}

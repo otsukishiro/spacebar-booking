@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { SLOT_REASON_TEXT, countAvailable, slotsForRoom, type Slot } from "@/lib/availability";
+import { SLOT_REASON_SHORT, SLOT_REASON_TEXT, countAvailable, slotsForRoom, type Slot } from "@/lib/availability";
 import { ROOMS } from "@/lib/constants";
-import { formatClock } from "@/lib/time";
+import { formatClock, formatDayLong } from "@/lib/time";
 import type { Booking, Customer, Room } from "@/lib/types";
 
 interface Props {
@@ -32,6 +32,7 @@ export function AvailabilityGrid({ day, durationMinutes, customer, bookings, now
 
   return (
     <div>
+      <h2 className="text-lg font-bold">เลือกเวลาเริ่ม · {formatDayLong(day)}</h2>
       <p className="text-sm text-muted" role="status">
         {totalFree > 0
           ? `มีช่วงเวลาว่าง ${totalFree} ช่วง ใน ${perRoom.filter((r) => countAvailable(r.slots) > 0).length} ห้อง`
@@ -52,7 +53,7 @@ export function AvailabilityGrid({ day, durationMinutes, customer, bookings, now
               className={`min-h-11 shrink-0 rounded-lg border px-4 text-sm font-semibold ${activeRoom === room.id ? "border-brand bg-brand text-white" : "border-line bg-surface"}`}
             >
               {room.name}
-              <span className={`ml-2 rounded-full px-2 py-0.5 text-xs ${activeRoom === room.id ? "bg-white/20" : free > 0 ? "bg-free-soft text-free" : "bg-neutral-soft text-muted"}`}>
+              <span className={`ml-2 rounded-full px-2 py-0.5 text-xs ${activeRoom === room.id ? "bg-white text-brand-strong" : free > 0 ? "bg-free-soft text-free" : "bg-neutral-soft text-muted"}`}>
                 {free > 0 ? `ว่าง ${free}` : "เต็ม"}
               </span>
             </button>
@@ -96,9 +97,10 @@ export function AvailabilityGrid({ day, durationMinutes, customer, bookings, now
                           role="img"
                           aria-label={`${room.name} ${time} ไม่ว่าง ${slot.reason ? SLOT_REASON_TEXT[slot.reason] : ""}`}
                           title={slot.reason ? SLOT_REASON_TEXT[slot.reason] : undefined}
-                          className="flex min-h-10 items-center justify-center rounded-md border border-line bg-[repeating-linear-gradient(135deg,#f5f5f4,#f5f5f4_4px,#e7e5e4_4px,#e7e5e4_8px)] text-sm text-muted line-through"
+                          className="flex min-h-10 flex-col items-center justify-center rounded-md border border-line bg-[repeating-linear-gradient(135deg,#f5f5f4,#f5f5f4_4px,#e7e5e4_4px,#e7e5e4_8px)] text-sm leading-tight text-muted"
                         >
-                          {time}
+                          <span className="line-through">{time}</span>
+                          {slot.reason && <span className="text-[11px]">{SLOT_REASON_SHORT[slot.reason]}</span>}
                         </span>
                       )}
                     </li>

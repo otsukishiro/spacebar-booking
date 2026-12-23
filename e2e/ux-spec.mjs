@@ -12,7 +12,7 @@ const ymd = (offset) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangk
 const nextWeekday = (from, want) => { for (let i = from; i < from + 14; i++) { const d = ymd(i); if (new Date(d + "T12:00:00+07:00").getUTCDay() === want) return d; } };
 
 const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
-for (const [name, width, height] of [["desktop", 1280, 800], ["mobile", 390, 844]]) {
+for (const [name, width, height] of [["desktop", 1280, 800], ["mobile", 390, 844]].filter(([n]) => !process.env.VIEWPORT || n === process.env.VIEWPORT)) {
   vpName = name;
   const ctx = await browser.newContext({ viewport: { width, height }, locale: "th-TH", timezoneId: "Asia/Bangkok" });
   const page = await ctx.newPage();
@@ -127,8 +127,7 @@ for (const [name, width, height] of [["desktop", 1280, 800], ["mobile", 390, 844
   // owner-only approval
   await page.getByRole("button", { name: "รายละเอียด" }).first().click();
   ok("6 rules", "องค์กรเกิน 4 ชม.: พนักงานเห็นว่าต้องเป็นเจ้าของ", await vis(page.getByRole("dialog").getByText(/ต้องให้เจ้าของอนุมัติ/)));
-  await page.getByRole("dialog").getByRole("button", { name: "อนุมัติ", exact: true }).click();
-  ok("6 rules", "พนักงานกดอนุมัติองค์กร → ถูกปฏิเสธ (error toast)", await vis(page.getByRole("alert").filter({ hasText: "เจ้าของ" })));
+  ok("6 rules", "พนักงานกดอนุมัติองค์กรไม่ได้ (ปุ่มปิด)", await page.getByRole("dialog").getByRole("button", { name: "อนุมัติ", exact: true }).isDisabled());
   await page.keyboard.press("Escape");
   await page.locator("summary", { hasText: "แผงเดโม" }).click();
   await page.getByLabel("บทบาทฝั่งร้าน").selectOption("owner");
@@ -140,14 +139,15 @@ for (const [name, width, height] of [["desktop", 1280, 800], ["mobile", 390, 844
   if (await vis(checkin)) { await checkin.click(); ok("wire 4.3", "เช็กอินจากคิว", await vis(page.getByRole("status").filter({ hasText: "เช็กอินแล้ว" }))); }
   else ok("wire 4.3", "เช็กอินจากคิว", true, "ไม่มีรายการในช่วงเวลานี้ (ข้าม)");
   // ---- §8 states
-  await page.goto(`${BASE}/bookings/BK-9999`);
+  await page.goto(`${BASE}/bookings/BK-9999`); await page.getByRole("heading", { level: 1 }).waitFor();
   ok("8 states", "รายละเอียด: ไม่พบการจอง + ลิงก์กลับ", (await vis(page.getByRole("heading", { name: /ไม่พบการจอง/ }))) && (await vis(page.getByRole("link", { name: "กลับไปการจองของฉัน" }))));
   await page.goto(BASE, { waitUntil: "commit" });
   ok("8 states", "จองห้อง: skeleton ตอนโหลด", await page.getByRole("status", { name: "กำลังโหลดห้องว่าง" }).waitFor({ timeout: 3000 }).then(() => true, () => false));
-  await page.evaluate(() => { const k = Object.keys(localStorage).find((x) => x.startsWith("spacebar")); const d = JSON.parse(localStorage.getItem(k)); d.bookings = []; localStorage.setItem(k, JSON.stringify(d)); });
-  await page.goto(`${BASE}/bookings`);
+  await page.locator("section[aria-labelledby^=room-]").first().waitFor({ state: "attached" });
+  await page.evaluate(() => { const k = Object.keys(localStorage).find((x) => x.startsWith("spacebar")); const d = JSON.parse(localStorage.getItem(k)); d.bookings = []; window.addEventListener("pagehide", () => localStorage.setItem(k, JSON.stringify(d))); }); // write last, after any save the app still has in flight
+  await page.goto(`${BASE}/bookings`); await page.getByRole("heading", { level: 1 }).waitFor();
   ok("8 states", "การจองของฉัน: ว่าง → 'ยังไม่มีการจอง' + ปุ่มจองห้อง", (await vis(page.getByText("ยังไม่มีการจอง"))) && (await vis(page.getByRole("link", { name: "จองห้อง" }).last())));
-  await page.goto(`${BASE}/staff`);
+  await page.goto(`${BASE}/staff`); await page.getByRole("heading", { level: 1 }).waitFor();
   ok("8 states", "เจ้าหน้าที่: ไม่มีงานค้าง", await vis(page.getByText(/ไม่มีงานค้าง/)));
   ok("9 a11y", "ลิงก์ข้ามไปเนื้อหาหลัก", (await page.locator('a[href="#main"]').count()) === 1);
   await page.keyboard.press("Tab");
@@ -156,6 +156,6 @@ for (const [name, width, height] of [["desktop", 1280, 800], ["mobile", 390, 844
 }
 await browser.close();
 const fail = results.filter((r) => !r.pass);
-writeFileSync(new URL("../docs/ux-spec-results.json", import.meta.url), JSON.stringify({ ranAt: new Date().toISOString(), total: results.length, failed: fail.length, results }, null, 2));
+writeFileSync(new URL(`../docs/ux-spec-results${process.env.VIEWPORT ? "-" + process.env.VIEWPORT : ""}.json`, import.meta.url), JSON.stringify({ ranAt: new Date().toISOString(), total: results.length, failed: fail.length, results }, null, 2));
 console.log(`\n${results.length - fail.length}/${results.length} passed`);
 process.exit(fail.length ? 1 : 0);

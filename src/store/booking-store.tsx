@@ -143,6 +143,19 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     }
   }, [state]);
 
+  // Another tab (e.g. the staff page) saved: take its data instead of overwriting it later.
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== STORAGE_KEY) return;
+      const saved = load();
+      if (!saved) return;
+      const { customers, bookings, clockOffset, session } = saved;
+      dispatch({ type: "hydrate", state: { customers, bookings, clockOffset, session } });
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
   useEffect(() => {
     const id = window.setInterval(() => setRealNow(Date.now()), 1000);
     return () => window.clearInterval(id);

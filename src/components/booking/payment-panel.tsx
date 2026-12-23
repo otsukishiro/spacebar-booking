@@ -33,6 +33,7 @@ interface Props {
 export function PaymentPanel({ booking, now, onSubmitSlip }: Props) {
   const [file, setFile] = useState<File | null>(null);
   const [sending, setSending] = useState(false);
+  const notImage = file !== null && !file.type.startsWith("image/");
   const due = booking.depositDueAt ?? now;
   const remaining = due - now;
   const urgent = remaining < 5 * MINUTE;
@@ -73,12 +74,16 @@ export function PaymentPanel({ booking, now, onSubmitSlip }: Props) {
           <Button
             variant="primary"
             loading={sending}
-            disabled={!file}
+            disabled={!file || notImage}
             onClick={() => { setSending(true); window.setTimeout(() => { onSubmitSlip(); setSending(false); }, 700); }}
           >
             {sending ? "กำลังส่งสลิป…" : "ส่งสลิป"}
           </Button>
-          {!file && <p className="text-sm text-muted">เลือกไฟล์ภาพก่อนจึงจะส่งได้ (เดโม: ไฟล์ใดก็ได้)</p>}
+          {notImage ? (
+            <p role="alert" className="text-sm font-semibold text-busy">ไฟล์นี้ไม่ใช่รูปภาพ กรุณาเลือกภาพสลิป เช่น JPG หรือ PNG</p>
+          ) : (
+            !file && <p className="text-sm text-muted">เลือกภาพสลิปก่อนจึงจะส่งได้ (เดโม: ใช้รูปใดก็ได้ ไฟล์ไม่ถูกอัปโหลด)</p>
+          )}
         </div>
       </div>
     </section>
