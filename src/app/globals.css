@@ -1,14 +1,17 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-canvas: #f6f5f2;
+  --color-canvas: #eef3f1;
   --color-surface: #ffffff;
-  --color-ink: #1c1917;
-  --color-muted: #57534e;
-  --color-line: #d6d3d1;
+  --color-ink: #11211e;
+  --color-muted: #4a5b57;
+  --color-line: #d2dcd9;
   --color-brand: #0f766e;
   --color-brand-strong: #115e59;
-  --color-brand-soft: #ccfbf1;
+  --color-brand-soft: #d5f3ec;
+  /* Header band and the pressed edge of keycap buttons. */
+  --color-deep: #0b3b37;
+  --color-on-deep: #c3dcd7;
   --color-free: #166534;
   --color-free-soft: #dcfce7;
   --color-busy: #991b1b;
@@ -17,8 +20,9 @@
   --color-warn-soft: #fef3c7;
   --color-info: #1e40af;
   --color-info-soft: #dbeafe;
-  --color-neutral-soft: #e7e5e4;
-  --font-sans: "Sarabun", "Noto Sans Thai", "Thonburi", "Leelawadee UI", "Garuda", "Loma", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-neutral-soft: #e3eae8;
+  --font-display: var(--font-bai), var(--font-anuphan), "Noto Sans Thai", sans-serif;
+  --font-sans: var(--font-anuphan), "Sarabun", "Noto Sans Thai", "Thonburi", "Leelawadee UI", "Garuda", "Loma", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html {
@@ -32,6 +36,12 @@ html {
 
 body {
   min-height: 100dvh;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.35;
+  text-wrap: balance;
 }
 
 :focus-visible {
@@ -48,5 +58,31 @@ body {
 }
 
 dialog::backdrop {
-  background: rgb(28 25 23 / 0.55);
+  background: rgb(11 40 37 / 0.6);
+}
+
+/* Focus ring stays visible on the dark header band. */
+.on-deep :focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Keycap: the product is called SPACEBAR, so anything you press looks like a key. */
+@utility keycap {
+  /* !important: must win over the `border` utility it is always combined with. */
+  border-bottom-width: 3px !important;
+  transition: transform 80ms ease-out, background-color 150ms, border-color 150ms;
+  &:active:not(:disabled) {
+    transform: translateY(2px);
+  }
+}
+
+@utility hatch {
+  background: repeating-linear-gradient(135deg, #f1f5f4, #f1f5f4 4px, #e3eae8 4px, #e3eae8 8px);
+}
+
+@utility card {
+  border-radius: 1rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  box-shadow: 0 1px 2px rgb(11 59 55 / 0.05), 0 6px 20px -8px rgb(11 59 55 / 0.12);
 }

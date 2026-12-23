@@ -34,7 +34,7 @@ export function expectedOutcome(customer: Customer, minutes: number, bookings: B
 export function BookingSummary({ selection, customer, bookings, now, submitting, invalid, onSubmit, onClear }: Props) {
   if (!selection || invalid) {
     return (
-      <section aria-labelledby="summary-title" className="rounded-2xl border border-dashed border-line bg-surface p-5">
+      <section aria-labelledby="summary-title" className="card p-5">
         <h2 id="summary-title" className="text-lg font-bold">สรุปการจอง</h2>
         <p className="mt-2 text-muted">{invalid ? "เวลาที่กรอกยังจองไม่ได้ แก้ตามรายการสีแดงแล้วราคาและปุ่มส่งคำขอจะแสดงที่นี่" : "เลือกเวลาเริ่มที่ว่าง แล้วราคา มัดจำ และเงื่อนไขจะแสดงที่นี่"}</p>
       </section>
@@ -45,7 +45,7 @@ export function BookingSummary({ selection, customer, bookings, now, submitting,
   const price = quote(minutes, customer);
 
   return (
-    <section aria-labelledby="summary-title" className="rounded-2xl border-2 border-brand bg-surface p-5 shadow-sm">
+    <section aria-labelledby="summary-title" className="card p-5 shadow-xl">
       <div className="flex items-start justify-between gap-2">
         <h2 id="summary-title" className="text-lg font-bold">สรุปการจอง</h2>
         <button type="button" onClick={onClear} className="rounded px-2 py-1 text-sm font-semibold text-muted underline">
@@ -53,19 +53,16 @@ export function BookingSummary({ selection, customer, bookings, now, submitting,
         </button>
       </div>
 
-      <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-        <dt className="text-muted">ห้อง</dt>
-        <dd className="font-semibold">{selection.room.name}</dd>
-        <dt className="text-muted">วันที่</dt>
-        <dd className="font-semibold">{formatDayLong(dateKey(selection.startAt))}</dd>
-        <dt className="text-muted">เวลา</dt>
-        <dd className="font-semibold">{formatRange(selection.startAt, selection.endAt)} น. ({formatDuration(minutes)})</dd>
-      </dl>
+      <p className="mt-3 font-display text-3xl font-bold tabular-nums leading-tight text-brand-strong">
+        {formatRange(selection.startAt, selection.endAt)}
+      </p>
+      <p className="mt-1 font-semibold">{selection.room.name} · {formatDuration(minutes)}</p>
+      <p className="text-muted">{formatDayLong(dateKey(selection.startAt))}</p>
 
-      <div className="mt-4 rounded-xl bg-canvas p-4">
+      <div className="mt-4 border-t-2 border-dashed border-line pt-4">
         <p className="flex items-baseline justify-between">
           <span className="text-muted">ราคารวม</span>
-          <span className="text-2xl font-extrabold">{formatBaht(price.total)}</span>
+          <span className="font-display text-2xl font-bold tabular-nums">{formatBaht(price.total)}</span>
         </p>
         {price.depositRequired ? (
           <>
@@ -98,7 +95,7 @@ export function BookingSummary({ selection, customer, bookings, now, submitting,
         </ul>
       </details>
 
-      <Button variant="primary" className="mt-4 w-full" onClick={onSubmit} loading={submitting}>
+      <Button variant="primary" className="mt-4 min-h-13 w-full" onClick={onSubmit} loading={submitting}>
         {submitting ? "กำลังส่งคำขอ…" : "ส่งคำขอจอง"}
       </Button>
     </section>

@@ -20,8 +20,8 @@ export default function MyBookingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold">การจองของฉัน</h1>
-        <p className="mt-1 text-muted">แสดงการจองของ {currentCustomer.name} (เปลี่ยนผู้ใช้ได้ที่แผงเดโมด้านบน)</p>
+        <h1 className="text-3xl font-bold text-white sm:text-4xl">การจองของฉัน</h1>
+        <p className="mt-1.5 text-on-deep">แสดงการจองของ {currentCustomer.name} (เปลี่ยนผู้ใช้ได้ที่แผงเดโมด้านบน)</p>
       </div>
 
       {!ready ? (
@@ -32,14 +32,14 @@ export default function MyBookingsPage() {
         <div className="rounded-2xl border border-dashed border-line bg-surface p-8 text-center">
           <p className="text-lg font-bold">ยังไม่มีการจอง</p>
           <p className="mt-1 text-muted">เริ่มจองห้องประชุมแรกของคุณได้เลย</p>
-          <Link href="/" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-brand px-5 font-semibold text-white">จองห้อง</Link>
+          <Link href="/" className="mt-4 inline-flex min-h-11 items-center keycap rounded-lg border border-deep bg-brand px-5 font-semibold text-white">จองห้อง</Link>
         </div>
       ) : (
         <>
           <section aria-labelledby="active-title">
-            <h2 id="active-title" className="text-lg font-bold">กำลังดำเนินการ ({active.length})</h2>
+            <h2 id="active-title" className="text-lg font-bold text-white">กำลังดำเนินการ ({active.length})</h2>
             {active.length === 0 ? (
-              <p className="mt-2 text-muted">ไม่มีการจองที่กำลังดำเนินการ</p>
+              <p className="mt-2 card p-5 text-muted">ไม่มีการจองที่กำลังดำเนินการ</p>
             ) : (
               <ul className="mt-2 grid gap-3 md:grid-cols-2">{active.map((b) => <BookingCard key={b.id} booking={b} />)}</ul>
             )}

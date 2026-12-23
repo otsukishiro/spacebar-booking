@@ -1,6 +1,6 @@
 {
-  "ranAt": "2026-12-23T08:40:25.800Z",
-  "baseUrl": "http://localhost:3100",
+  "ranAt": "2026-12-23T08:44:14.773Z",
+  "baseUrl": "https://spacebar-booking.vercel.app",
   "results": [
     {
       "viewport": "mobile",
@@ -23,12 +23,12 @@
       "violations": []
     },
     {
-      "viewport": "mobile",
+      "viewport": "desktop",
       "view": "การจองของฉัน",
       "violations": []
     },
     {
-      "viewport": "desktop",
+      "viewport": "mobile",
       "view": "การจองของฉัน",
       "violations": []
     },

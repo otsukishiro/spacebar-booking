@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { SLOT_REASON_SHORT, SLOT_REASON_TEXT, countAvailable, slotsForRoom, type Slot } from "@/lib/availability";
 import { ROOMS } from "@/lib/constants";
-import { formatClock, formatDayLong } from "@/lib/time";
+import { MINUTE, formatClock, formatDayLong } from "@/lib/time";
 import type { Booking, Customer, Room } from "@/lib/types";
 
 interface Props {
@@ -50,7 +50,7 @@ export function AvailabilityGrid({ day, durationMinutes, customer, bookings, now
               type="button"
               aria-pressed={activeRoom === room.id}
               onClick={() => setActiveRoom(room.id)}
-              className={`min-h-11 shrink-0 rounded-lg border px-4 text-sm font-semibold ${activeRoom === room.id ? "border-brand bg-brand text-white" : "border-line bg-surface"}`}
+              className={`keycap min-h-11 shrink-0 rounded-lg border px-4 text-sm font-semibold ${activeRoom === room.id ? "border-deep bg-brand text-white" : "border-line bg-surface"}`}
             >
               {room.name}
               <span className={`ml-2 rounded-full px-2 py-0.5 text-xs ${activeRoom === room.id ? "bg-white text-brand-strong" : free > 0 ? "bg-free-soft text-free" : "bg-neutral-soft text-muted"}`}>
@@ -68,17 +68,19 @@ export function AvailabilityGrid({ day, durationMinutes, customer, bookings, now
             <section
               key={room.id}
               aria-labelledby={`room-${room.id}`}
-              className={`rounded-xl border border-line bg-surface p-3 ${activeRoom === room.id ? "" : "max-lg:hidden"}`}
+              className={`card p-4 ${activeRoom === room.id ? "" : "max-lg:hidden"}`}
             >
-              <h3 id={`room-${room.id}`} className="flex items-center justify-between font-bold">
+              <h3 id={`room-${room.id}`} className="flex items-center justify-between text-lg font-bold">
                 {room.name}
                 <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${free > 0 ? "bg-free-soft text-free" : "bg-busy-soft text-busy"}`}>
                   {free > 0 ? `ว่าง ${free}` : "เต็ม"}
                 </span>
               </h3>
-              <ul className="mt-2 grid grid-cols-4 gap-1.5 sm:grid-cols-6">
+              <ul className="mt-3 grid grid-cols-4 gap-1.5 sm:grid-cols-6">
                 {slots.map((slot) => {
                   const isSelected = selected?.roomId === room.id && selected.startAt === slot.startAt;
+                  // Tint the rest of the picked period so its length is visible at a glance.
+                  const inRange = selected?.roomId === room.id && slot.startAt > selected.startAt && slot.startAt < selected.startAt + durationMinutes * MINUTE;
                   const time = formatClock(slot.startAt);
                   return (
                     <li key={slot.startAt}>
@@ -88,7 +90,7 @@ export function AvailabilityGrid({ day, durationMinutes, customer, bookings, now
                           onClick={() => onSelect(room, slot)}
                           aria-pressed={isSelected}
                           aria-label={`${room.name} ${time} ถึง ${formatClock(slot.endAt)} ว่าง`}
-                          className={`min-h-10 w-full rounded-md border-2 text-sm font-semibold ${isSelected ? "border-brand bg-brand text-white" : "border-free bg-free-soft text-free hover:bg-free hover:text-white"}`}
+                          className={`keycap min-h-11 w-full rounded-lg border text-sm font-semibold tabular-nums ${isSelected ? "border-deep bg-brand text-white" : inRange ? "border-brand bg-brand-soft text-brand-strong" : "border-line border-b-brand/60 bg-surface text-ink hover:border-brand hover:bg-brand-soft"}`}
                         >
                           {time}
                         </button>
@@ -97,7 +99,7 @@ export function AvailabilityGrid({ day, durationMinutes, customer, bookings, now
                           role="img"
                           aria-label={`${room.name} ${time} ไม่ว่าง ${slot.reason ? SLOT_REASON_TEXT[slot.reason] : ""}`}
                           title={slot.reason ? SLOT_REASON_TEXT[slot.reason] : undefined}
-                          className="flex min-h-10 flex-col items-center justify-center rounded-md border border-line bg-[repeating-linear-gradient(135deg,#f5f5f4,#f5f5f4_4px,#e7e5e4_4px,#e7e5e4_8px)] text-sm leading-tight text-muted"
+                          className="hatch flex min-h-11 flex-col items-center justify-center rounded-lg text-sm leading-tight tabular-nums text-muted"
                         >
                           <span className="line-through">{time}</span>
                           {slot.reason && <span className="text-[11px]">{SLOT_REASON_SHORT[slot.reason]}</span>}
@@ -118,9 +120,9 @@ export function AvailabilityGrid({ day, durationMinutes, customer, bookings, now
 function Legend() {
   return (
     <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm" aria-label="คำอธิบายสี">
-      <li className="flex items-center gap-1.5"><span aria-hidden className="h-4 w-4 rounded border-2 border-free bg-free-soft" /> ว่าง (กดเพื่อเลือกเวลาเริ่ม)</li>
-      <li className="flex items-center gap-1.5"><span aria-hidden className="h-4 w-4 rounded border border-line bg-[repeating-linear-gradient(135deg,#f5f5f4,#f5f5f4_3px,#d6d3d1_3px,#d6d3d1_6px)]" /> ไม่ว่าง / ไม่สามารถจองได้</li>
-      <li className="flex items-center gap-1.5"><span aria-hidden className="h-4 w-4 rounded border-2 border-brand bg-brand" /> ที่เลือก</li>
+      <li className="flex items-center gap-1.5"><span aria-hidden className="h-4 w-4 rounded border border-b-[3px] border-line border-b-brand/60 bg-surface" /> ว่าง (กดเพื่อเลือกเวลาเริ่ม)</li>
+      <li className="flex items-center gap-1.5"><span aria-hidden className="hatch h-4 w-4 rounded border border-line" /> ไม่ว่าง / ไม่สามารถจองได้</li>
+      <li className="flex items-center gap-1.5"><span aria-hidden className="h-4 w-4 rounded border border-b-[3px] border-deep bg-brand" /> ที่เลือก</li>
     </ul>
   );
 }

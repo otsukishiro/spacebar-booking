@@ -48,7 +48,7 @@ export function PaymentPanel({ booking, now, onSubmitSlip }: Props) {
   }
 
   return (
-    <section aria-labelledby="pay-title" className="rounded-2xl border-2 border-warn bg-warn-soft p-5">
+    <section aria-labelledby="pay-title" className="rounded-2xl border-2 border-warn bg-surface p-5">
       <h2 id="pay-title" className="text-lg font-bold text-warn">โอนมัดจำเพื่อยืนยันการจอง</h2>
       {booking.slipRejectedCount > 0 && (
         <p role="alert" className="mt-2 rounded-lg bg-busy-soft px-3 py-2 font-semibold text-busy">สลิปก่อนหน้าไม่ถูกต้อง กรุณาแนบสลิปใหม่</p>
@@ -56,20 +56,27 @@ export function PaymentPanel({ booking, now, onSubmitSlip }: Props) {
       <div className="mt-3 flex flex-col gap-5 sm:flex-row">
         <FakeQr />
         <div className="flex-1 space-y-3">
-          <p className="text-3xl font-extrabold">{formatBaht(booking.depositAmount)}</p>
-          <p className={`font-semibold ${urgent ? "text-busy" : "text-warn"}`} role="timer" aria-label="เวลาที่เหลือในการส่งสลิป">
+          <p className="font-display text-3xl font-bold">{formatBaht(booking.depositAmount)}</p>
+          <p className={`rounded-lg px-3 py-2 font-semibold tabular-nums ${urgent ? "bg-busy-soft text-busy" : "bg-warn-soft text-warn"}`} role="timer" aria-label="เวลาที่เหลือในการส่งสลิป">
             เหลือเวลา {formatCountdown(remaining)} นาที
             <span className="block text-sm font-normal text-muted">เกิน {RULES.slipHoldMinutes} นาที ห้องจะถูกปล่อยอัตโนมัติ</span>
           </p>
-          <div>
-            <label htmlFor="slip" className="block text-sm font-semibold">แนบสลิป (ไฟล์ภาพ)</label>
+          <div className="relative">
             <input
               id="slip"
               type="file"
               accept="image/*"
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-              className="mt-1 block w-full text-sm file:mr-3 file:min-h-10 file:rounded-lg file:border-0 file:bg-surface file:px-4 file:font-semibold"
+              className="peer sr-only"
             />
+            {/* The native control shows English text that cannot be translated, so the label is the button. */}
+            <label
+              htmlFor="slip"
+              className="flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border-2 border-dashed border-line px-3 py-2 hover:border-brand hover:bg-brand-soft peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand"
+            >
+              <span className="shrink-0 font-semibold text-brand-strong">{file ? "เปลี่ยนรูป" : "แนบรูปสลิป"}</span>
+              <span className="min-w-0 truncate text-sm text-muted">{file ? file.name : "JPG หรือ PNG"}</span>
+            </label>
           </div>
           <Button
             variant="primary"

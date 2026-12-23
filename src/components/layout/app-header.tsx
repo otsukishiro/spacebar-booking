@@ -12,6 +12,17 @@ const NAV = [
   { href: "/staff", label: "สำหรับเจ้าหน้าที่" },
 ] as const;
 
+/** Logo mark: the space key with its ⎵ legend. */
+function SpacebarKey() {
+  return (
+    <svg aria-hidden viewBox="0 0 40 22" className="h-5 w-9">
+      <rect x="0.5" y="2" width="39" height="19.5" rx="5" fill="#7fb5ab" />
+      <rect x="0.5" y="0.5" width="39" height="17.5" rx="5" fill="#ffffff" />
+      <path d="M11 7.5v4h18v-4" fill="none" stroke="#0f766e" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 const TYPE_LABEL = { regular: "ลูกค้าทั่วไป", member: "สมาชิก", corporate: "องค์กร" } as const;
 
 export function AppHeader() {
@@ -20,10 +31,15 @@ export function AppHeader() {
   const isStaffArea = pathname.startsWith("/staff");
 
   return (
-    <header className="border-b border-line bg-surface">
+    <header className="on-deep relative bg-deep text-white">
+      {/* The band continues behind the page title. */}
+      <div aria-hidden className="absolute inset-x-0 top-full h-48 bg-deep sm:h-52" />
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
-        <Link href="/" className="text-xl font-extrabold tracking-tight text-brand-strong">
-          SPACE<span className="text-ink">BAR</span>
+        <Link href="/" className="font-display text-xl font-bold tracking-wide text-white">
+          <span className="flex items-center gap-2.5">
+            <SpacebarKey />
+            SPACEBAR
+          </span>
           <span className="sr-only"> หน้าแรก</span>
         </Link>
         <nav aria-label="เมนูหลัก" className="order-3 -mx-1 flex w-full gap-1 overflow-x-auto sm:order-none sm:w-auto">
@@ -34,14 +50,14 @@ export function AppHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold ${active ? "bg-brand-soft text-brand-strong" : "text-muted hover:bg-neutral-soft"}`}
+                className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold ${active ? "bg-white text-brand-strong" : "text-on-deep hover:bg-white/10 hover:text-white"}`}
               >
                 {item.label}
               </Link>
             );
           })}
         </nav>
-        <p className="ml-auto text-sm text-muted" aria-live="off">
+        <p className="ml-auto text-sm text-on-deep" aria-live="off">
           {ready ? (
             <>
               <span className="sr-only">เวลาในระบบ: </span>
@@ -54,8 +70,8 @@ export function AppHeader() {
         </p>
       </div>
 
-      <details className="border-t border-line bg-canvas">
-        <summary className="mx-auto flex max-w-6xl cursor-pointer list-none items-center gap-2 px-4 py-2 text-sm font-semibold text-muted sm:px-6">
+      <details className="border-t border-white/15">
+        <summary className="mx-auto flex max-w-6xl cursor-pointer list-none items-center gap-2 px-4 py-2 text-sm font-semibold text-on-deep hover:text-white sm:px-6">
           <span aria-hidden>⚙</span> แผงเดโม (จำลองผู้ใช้และเวลา)
           <span className="ml-auto font-normal">
             {isStaffArea ? `บทบาท: ${role === "owner" ? "เจ้าของ" : "พนักงาน"}` : `ผู้ใช้: ${currentCustomer.name} (${TYPE_LABEL[currentCustomer.type]})`}
@@ -67,7 +83,7 @@ export function AppHeader() {
             <select
               value={currentCustomer.id}
               onChange={(e) => setCustomerId(e.target.value)}
-              className="min-h-11 rounded-lg border border-line bg-surface px-3 font-normal"
+              className="min-h-11 rounded-lg border border-line bg-surface px-3 font-normal text-ink"
             >
               {customers.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -81,7 +97,7 @@ export function AppHeader() {
             <select
               value={role}
               onChange={(e) => setRole(e.target.value as "staff" | "owner")}
-              className="min-h-11 rounded-lg border border-line bg-surface px-3 font-normal"
+              className="min-h-11 rounded-lg border border-line bg-surface px-3 font-normal text-ink"
             >
               <option value="staff">พนักงาน</option>
               <option value="owner">เจ้าของ</option>

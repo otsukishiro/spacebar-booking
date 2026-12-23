@@ -11,7 +11,7 @@ const TONE: Record<Tone, string> = {
 };
 
 export const STATUS_META: Record<BookingStatus, { label: string; tone: Tone; icon: string; hint: string }> = {
-  pending_approval: { label: "รออนุมัติ", tone: "warn", icon: "◔", hint: "ทางร้านกำลังตรวจสอบคำขอ" },
+  pending_approval: { label: "รออนุมัติ", tone: "warn", icon: "…", hint: "ทางร้านกำลังตรวจสอบคำขอ" },
   pending_deposit: { label: "รอมัดจำ", tone: "warn", icon: "฿", hint: "โอนมัดจำและส่งสลิปภายในเวลาที่กำหนด" },
   confirmed: { label: "ยืนยันแล้ว", tone: "free", icon: "✓", hint: "ห้องของคุณถูกจองเรียบร้อย" },
   customer_confirmed: { label: "ลูกค้ายืนยันมา", tone: "free", icon: "✓✓", hint: "แจ้งว่าจะมาตามนัดแล้ว" },
@@ -25,7 +25,7 @@ export const STATUS_META: Record<BookingStatus, { label: string; tone: Tone; ico
 
 export const DEPOSIT_META: Record<DepositStatus, { label: string; tone: Tone }> = {
   not_required: { label: "ไม่ต้องมัดจำ", tone: "neutral" },
-  pending: { label: "รอมัดจำ", tone: "warn" },
+  pending: { label: "ยังไม่ชำระ", tone: "warn" },
   paid: { label: "ชำระมัดจำแล้ว", tone: "free" },
   refunded: { label: "คืนมัดจำแล้ว", tone: "info" },
   forfeited: { label: "ริบมัดจำ", tone: "busy" },

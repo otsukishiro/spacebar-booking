@@ -34,8 +34,8 @@ function Stepper({ current }: { current: 0 | 1 | 2 }) {
   return (
     <ol className="flex gap-x-3 text-sm sm:gap-x-6" aria-label="ขั้นตอนการจอง">
       {FLOW_STEPS.map((label, i) => (
-        <li key={label} aria-current={i === current ? "step" : undefined} className={`flex items-center gap-2 ${i === current ? "font-bold text-brand-strong" : i < current ? "text-free" : "text-muted"}`}>
-          <span aria-hidden className={`grid h-6 w-6 place-items-center rounded-full text-xs font-bold ${i === current ? "bg-brand text-white" : i < current ? "bg-free-soft" : "bg-neutral-soft"}`}>
+        <li key={label} aria-current={i === current ? "step" : undefined} className={`flex items-center gap-2 ${i === current ? "font-bold text-white" : "text-on-deep"}`}>
+          <span aria-hidden className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold ${i === current ? "bg-white text-brand-strong" : i < current ? "bg-brand text-white" : "border border-on-deep/60"}`}>
             {i < current ? "✓" : i + 1}
           </span>
           {label}
@@ -139,26 +139,26 @@ function BookingFlowForCustomer() {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
       <div className="min-w-0 space-y-5">
         <div>
-          <h1 className="text-2xl font-extrabold">จองห้องประชุม</h1>
-          <p className="mt-1 text-muted">
+          <h1 className="text-3xl font-bold text-white sm:text-4xl">จองห้องประชุม</h1>
+          <p className="mt-1.5 text-on-deep">
             เปิดจันทร์–เสาร์ 08:00–20:00 น. · จองล่วงหน้า 1 ชม. ถึง {RULES.maxAdvanceDays} วัน · {ROOMS.length} ห้อง
           </p>
         </div>
         <Stepper current={submitting ? 1 : 0} />
 
-        <section aria-label="ตัวกรองการค้นหา" className="grid gap-5 rounded-2xl border border-line bg-surface p-4 sm:grid-cols-2">
+        <section aria-label="ตัวกรองการค้นหา" className="grid gap-5 card p-4 sm:grid-cols-2 sm:p-5">
           {effectiveDay && <DatePicker value={effectiveDay} now={now} onChange={changeDay} />}
           {mode === "grid" && <DurationPicker value={effectiveDuration} customer={currentCustomer} onChange={changeDuration} />}
         </section>
 
-        <div role="group" aria-label="วิธีเลือกเวลา" className="flex gap-2">
+        <div role="group" aria-label="วิธีเลือกเวลา" className="inline-flex gap-1 rounded-xl bg-neutral-soft p-1">
           {(["grid", "manual"] as const).map((m) => (
             <button
               key={m}
               type="button"
               aria-pressed={mode === m}
               onClick={() => { setMode(m); setErrors([]); }}
-              className={`min-h-11 rounded-lg border px-4 text-sm font-semibold ${mode === m ? "border-brand bg-brand-soft text-brand-strong" : "border-line bg-surface"}`}
+              className={`min-h-11 rounded-lg px-4 text-sm font-semibold transition-colors ${mode === m ? "bg-surface text-brand-strong shadow-sm" : "text-muted hover:text-ink"}`}
             >
               {m === "grid" ? "ดูห้องว่าง" : "ระบุเวลาเอง"}
             </button>
@@ -231,7 +231,7 @@ function GridSkeleton() {
   return (
     <div role="status" aria-label="กำลังโหลดห้องว่าง" className="grid animate-pulse gap-4 lg:grid-cols-2">
       {ROOMS.map((r, i) => (
-        <div key={r.id} className={`${i > 0 ? "max-lg:hidden " : ""}rounded-xl border border-line bg-surface p-3`}>
+        <div key={r.id} className={`${i > 0 ? "max-lg:hidden " : ""}card p-3`}>
           <div className="h-5 w-20 rounded bg-neutral-soft" />
           <div className="mt-3 grid grid-cols-4 gap-1.5 sm:grid-cols-6">
             {Array.from({ length: 12 }, (_, i) => (
@@ -291,9 +291,12 @@ function ResultCard({ booking, onAgain }: { booking: Booking; onAgain: () => voi
   return (
     <div className="mx-auto max-w-xl space-y-5">
       <Stepper current={2} />
-      <section aria-labelledby="result-title" className="rounded-2xl border-2 border-free bg-surface p-6">
-        <p className="text-sm font-semibold text-free">✓ ส่งคำขอสำเร็จ</p>
-        <h1 id="result-title" ref={titleRef} tabIndex={-1} className="outline-none mt-1 text-2xl font-extrabold">การจอง {booking.id}</h1>
+      <section aria-labelledby="result-title" className="card p-6">
+        <p className="flex items-center gap-2 font-semibold text-free">
+          <span aria-hidden className="grid h-7 w-7 place-items-center rounded-full bg-free text-sm text-white">✓</span>
+          ส่งคำขอสำเร็จ
+        </p>
+        <h1 id="result-title" ref={titleRef} tabIndex={-1} className="mt-2 text-3xl outline-none font-bold">การจอง {booking.id}</h1>
         <p className="mt-3 flex flex-wrap items-center gap-2">
           <StatusBadge status={booking.status} />
           <span className="text-muted">{meta.hint}</span>
@@ -306,7 +309,7 @@ function ResultCard({ booking, onAgain }: { booking: Booking; onAgain: () => voi
         </dl>
         <p className="mt-4 rounded-lg bg-info-soft px-3 py-2 font-medium text-info">ขั้นตอนถัดไป: {nextStep}</p>
         <div className="mt-5 flex flex-wrap gap-3">
-          <Link href={`/bookings/${booking.id}`} className="inline-flex min-h-11 items-center rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-strong">
+          <Link href={`/bookings/${booking.id}`} className="inline-flex min-h-11 items-center keycap rounded-lg border border-deep bg-brand px-5 font-semibold text-white hover:bg-brand-strong">
             ดูสถานะการจอง
           </Link>
           <Button onClick={onAgain}>จองเพิ่ม</Button>

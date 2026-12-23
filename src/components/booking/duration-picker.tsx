@@ -32,7 +32,7 @@ export function DurationPicker({ value, customer, onChange }: Props) {
                 onChange={() => onChange(m)}
                 className="peer sr-only"
               />
-              <span className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg border border-line bg-surface px-3 text-sm font-semibold peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand">
+              <span className="keycap inline-flex min-h-11 items-center whitespace-nowrap rounded-lg border border-line bg-surface px-3 text-sm font-semibold peer-checked:border-deep peer-checked:bg-brand peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand">
                 {formatDuration(m)}
                 {long && <span className="ml-1 text-xs font-normal">(รออนุมัติ)</span>}
               </span>

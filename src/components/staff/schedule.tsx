@@ -11,6 +11,7 @@ const GRID_END = 20;
 const HOURS = Array.from({ length: GRID_END - GRID_START }, (_, i) => GRID_START + i);
 const PX_PER_HOUR = 56;
 
+/** Left edge carries the status colour; the label carries the meaning. */
 const BAR: Record<string, string> = {
   pending_approval: "border-warn bg-warn-soft text-warn",
   pending_deposit: "border-warn bg-warn-soft text-warn border-dashed",
@@ -38,7 +39,7 @@ export function ScheduleGrid({ day, bookings, customers, now, onOpen }: Props) {
   const showNow = nowTop >= 0 && nowTop <= HOURS.length * PX_PER_HOUR;
 
   return (
-    <div className="hidden overflow-x-auto rounded-xl border border-line bg-surface md:block">
+    <div className="hidden overflow-x-auto card md:block">
       <div className="grid min-w-[40rem]" style={{ gridTemplateColumns: "3.5rem repeat(4, minmax(0, 1fr))" }}>
         <div />
         {ROOMS.map((r) => (
@@ -71,7 +72,7 @@ export function ScheduleGrid({ day, bookings, customers, now, onOpen }: Props) {
                     type="button"
                     onClick={() => onOpen(b.id)}
                     style={{ top, height }}
-                    className={`absolute inset-x-1 overflow-hidden rounded-md border-2 px-1.5 py-0.5 text-left text-xs leading-tight hover:shadow-md ${BAR[b.status] ?? BAR.completed}`}
+                    className={`absolute inset-x-1 flex flex-col items-start overflow-hidden rounded-md border border-l-4 px-2 py-1 text-left text-sm leading-tight transition-shadow hover:shadow-md ${BAR[b.status] ?? BAR.completed}`}
                   >
                     <span className="sr-only">{room.name} </span>
                     <span className="block font-bold">{formatClock(b.startAt)} {who} </span>
@@ -99,7 +100,7 @@ export function ScheduleList({ day, bookings, customers, onOpen }: Omit<Props, "
     <ul className="space-y-2 md:hidden">
       {rows.map((b) => (
         <li key={b.id}>
-          <button type="button" onClick={() => onOpen(b.id)} className="w-full rounded-xl border border-line bg-surface p-3 text-left">
+          <button type="button" onClick={() => onOpen(b.id)} className="w-full card p-3 text-left">
             <span className="flex items-center justify-between gap-2">
               <span className="font-bold">{formatRange(b.startAt, b.endAt)} · {ROOMS.find((r) => r.id === b.roomId)?.name}</span>
               <StatusBadge status={b.status} />

@@ -57,18 +57,18 @@ export default function BookingDetailPage({ params }: PageProps<"/bookings/[id]"
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <Link href="/bookings" className="inline-block text-sm font-semibold text-brand-strong underline">← การจองของฉัน</Link>
+      <Link href="/bookings" className="inline-block text-sm font-semibold text-white underline underline-offset-4">← การจองของฉัน</Link>
 
-      <header className="rounded-2xl border border-line bg-surface p-5">
+      <header className="card p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h1 className="text-2xl font-extrabold">การจอง {booking.id}</h1>
+          <h1 className="text-3xl font-bold">การจอง {booking.id}</h1>
           <StatusBadge status={booking.status} />
         </div>
         <p className="mt-1 text-muted">{meta.hint}</p>
         <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
           <dt className="text-muted">ผู้จอง</dt><dd className="font-semibold">{customer.name}{customer.companyName && ` · ${customer.companyName}`}</dd>
           <dt className="text-muted">ห้อง</dt><dd className="font-semibold">{room}</dd>
-          <dt className="text-muted">เวลา</dt><dd className="font-semibold">{formatBookingWhen(booking.startAt, booking.endAt)} น. ({formatDuration(minutes)})</dd>
+          <dt className="text-muted">เวลา</dt><dd className="font-semibold">{formatBookingWhen(booking.startAt, booking.endAt)} น. <span className="whitespace-nowrap">({formatDuration(minutes)})</span></dd>
           <dt className="text-muted">ราคารวม</dt><dd className="font-semibold">{formatBaht(booking.totalAmount)}</dd>
           <dt className="text-muted">มัดจำ</dt>
           <dd className="flex flex-wrap items-center gap-2 font-semibold">{booking.depositAmount > 0 ? formatBaht(booking.depositAmount) : "—"} <DepositBadge status={booking.depositStatus} /></dd>
@@ -94,7 +94,7 @@ export default function BookingDetailPage({ params }: PageProps<"/bookings/[id]"
       )}
 
       {(canCancel(booking) || canReschedule(booking, now)) && (
-        <section aria-labelledby="manage-title" className="rounded-2xl border border-line bg-surface p-5">
+        <section aria-labelledby="manage-title" className="card p-5">
           <h2 id="manage-title" className="text-lg font-bold">จัดการการจอง</h2>
           <p className="mt-1 text-sm text-muted">
             {outcome.free ? "ตอนนี้ยกเลิก/เลื่อนได้ฟรี" : "เหลือเวลาไม่ถึง 4 ชั่วโมงก่อนเริ่ม ไม่สามารถเลื่อนได้ และหากยกเลิกมัดจำจะไม่ถูกคืน"}
@@ -106,7 +106,7 @@ export default function BookingDetailPage({ params }: PageProps<"/bookings/[id]"
         </section>
       )}
 
-      <section aria-labelledby="timeline-title" className="rounded-2xl border border-line bg-surface p-5">
+      <section aria-labelledby="timeline-title" className="card p-5">
         <h2 id="timeline-title" className="text-lg font-bold">ความคืบหน้า</h2>
         <ol className="mt-3 space-y-3 border-l-2 border-line pl-4">
           {[...booking.history].reverse().map((h, i) => (
@@ -119,7 +119,7 @@ export default function BookingDetailPage({ params }: PageProps<"/bookings/[id]"
         </ol>
       </section>
 
-      <section aria-labelledby="line-title" className="rounded-2xl border border-line bg-surface p-5">
+      <section aria-labelledby="line-title" className="card p-5">
         <h2 id="line-title" className="text-lg font-bold">ข้อความจาก LINE OA</h2>
         {booking.messages.length === 0 ? (
           <p className="mt-2 text-muted">ยังไม่มีข้อความ</p>

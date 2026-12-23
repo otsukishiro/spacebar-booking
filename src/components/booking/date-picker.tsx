@@ -51,7 +51,7 @@ export function DatePicker({ value, now, onChange }: Props) {
             type="button"
             onClick={() => onChange(d)}
             aria-pressed={d === value}
-            className={`min-h-11 shrink-0 rounded-full border px-3 text-sm font-semibold ${d === value ? "border-brand bg-brand text-white" : "border-line bg-surface hover:bg-neutral-soft"}`}
+            className={`keycap min-h-11 shrink-0 rounded-lg border px-3 text-sm font-semibold ${d === value ? "border-deep bg-brand text-white" : "border-line bg-surface hover:bg-neutral-soft"}`}
           >
             {d === today ? "วันนี้" : formatDayShort(d)}
           </button>

@@ -45,7 +45,7 @@ export function ManualBooking({ day, value, customer, bookings, now, onChange }:
   );
 
   return (
-    <div className="rounded-xl border border-line bg-surface p-4">
+    <div className="card p-4">
       <p className="text-sm text-muted">กรอกเวลาเองเพื่อตรวจกติกา เช่น ลองเลือกวันอาทิตย์ นอกเวลาทำการ หรือเวลาที่ไม่ตรงรอบ 30 นาที</p>
       <div className="mt-3 grid gap-3 sm:grid-cols-3">
         <label className="grid gap-1 text-sm font-semibold">

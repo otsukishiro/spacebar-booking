@@ -55,14 +55,14 @@ export function ActionQueue({ bookings, customers, now, onOpen, onAction }: Prop
   const total = groups.reduce((n, g) => n + g.rows.length, 0);
 
   return (
-    <section aria-labelledby="queue-title" className="rounded-2xl border border-line bg-surface p-4">
+    <section aria-labelledby="queue-title" className="card p-5">
       <h2 id="queue-title" className="text-lg font-bold">งานที่ต้องจัดการ ({total})</h2>
       {total === 0 ? (
         <p className="mt-2 text-muted">ไม่มีงานค้าง ลองเลื่อนเวลาเดโมที่แผงด้านบนเพื่อดูสถานการณ์อื่น</p>
       ) : (
-        <div className="mt-2 space-y-4">
+        <div className="mt-3 gap-x-10 xl:columns-2">
           {groups.filter((g) => g.rows.length > 0).map((g) => (
-            <div key={g.key}>
+            <div key={g.key} className="mb-5 break-inside-avoid">
               <h3 className="text-sm font-bold text-muted">{g.title} ({g.rows.length})</h3>
               <ul className="mt-1 divide-y divide-line">
                 {g.rows.map(({ booking: b, note, primary, confirmNoShow }) => (

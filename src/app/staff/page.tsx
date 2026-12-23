@@ -56,15 +56,15 @@ export default function StaffPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h1 className="text-2xl font-extrabold">สำหรับเจ้าหน้าที่</h1>
-          <p className="text-muted">บทบาทตอนนี้: <strong>{role === "owner" ? "เจ้าของ" : "พนักงาน"}</strong> (เปลี่ยนที่แผงเดโม)</p>
+          <h1 className="text-3xl font-bold text-white sm:text-4xl">สำหรับเจ้าหน้าที่</h1>
+          <p className="mt-1.5 text-on-deep">บทบาทตอนนี้: <strong>{role === "owner" ? "เจ้าของ" : "พนักงาน"}</strong> (เปลี่ยนที่แผงเดโม)</p>
         </div>
       </div>
 
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="สรุปภาพรวม">
         {stats.map((s) => (
-          <li key={s.label} className="rounded-xl border border-line bg-surface p-4">
-            <p className="text-3xl font-extrabold">{s.value}</p>
+          <li key={s.label} className="card p-4">
+            <p className={`font-display text-4xl font-bold tabular-nums leading-tight ${s.value > 0 ? "text-brand-strong" : "text-muted"}`}>{s.value}</p>
             <p className="text-sm text-muted">{s.label}</p>
           </li>
         ))}
@@ -86,7 +86,7 @@ export default function StaffPage() {
         <ScheduleList day={day} bookings={dayBookings} customers={customers} onOpen={openBooking} />
       </section>
 
-      <section aria-labelledby="flag-title" className="rounded-2xl border border-line bg-surface p-4">
+      <section aria-labelledby="flag-title" className="card p-4">
         <h2 id="flag-title" className="text-lg font-bold">ลูกค้าที่ต้องตรวจสอบก่อนรับจอง</h2>
         {flagged.length === 0 ? (
           <p className="mt-1 text-muted">ไม่มีลูกค้าที่ no-show ครบ 2 ครั้งใน 90 วัน</p>
