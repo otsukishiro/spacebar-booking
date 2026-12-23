@@ -16,7 +16,7 @@ npm run build && npm start -- -p 3100
 BASE_URL=http://localhost:3100 npm run e2e   # ทุกชุดในเบราว์เซอร์ + axe (desktop 1280×800, mobile 390×844)
 ```
 
-วิธีขึ้น cloud, Cloudflare และ CI/CD: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
+วิธีขึ้น Google Cloud Run และ CI/CD: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
 
 ## หน้าจอ
 
