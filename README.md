@@ -16,6 +16,8 @@ npm run build && npm start -- -p 3100
 BASE_URL=http://localhost:3100 npm run e2e   # ทุกชุดในเบราว์เซอร์ + axe (desktop 1280×800, mobile 390×844)
 ```
 
+วิธีขึ้น cloud, Cloudflare และ CI/CD: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
+
 ## หน้าจอ
 
 | เส้นทาง | ผู้ใช้ | ทำอะไรได้ |
@@ -47,7 +49,7 @@ BASE_URL=http://localhost:3100 npm run e2e   # ทุกชุดในเบร
 - **เช็กอินได้ตั้งแต่ 60 นาทีก่อนเวลาเริ่ม เป็นข้อสมมติ** (requirement ไม่ได้ระบุ) — แก้ที่ `RULES.checkInOpensMinutes`
 - ไม่ระบุความจุห้อง/ระดับสมาชิก/กติกาองค์กรเพิ่ม เพราะยังไม่มีใน requirement
 - ไม่มีระบบล็อกอิน: การสลับผู้ใช้/บทบาทในแผงเดโมเป็นการจำลอง ไม่ใช่การควบคุมสิทธิ์จริง
-- สคริปต์ e2e อ้าง path ของ Playwright/Chromium ในเครื่องที่ใช้พัฒนา ถ้ารันที่อื่นต้องแก้ path สองจุดต้นไฟล์
+- e2e ต้องมี Playwright: `npm i --no-save playwright && npx playwright install chromium`
 - การชำระเงิน, QR PromptPay, LINE OA เป็นการจำลอง ไม่มีการเรียกระบบจริง (ข้อความเตือนสร้างขึ้นตอนที่มีคนเปิดเว็บอยู่ และแสดงในหน้ารายละเอียดการจอง)
 - เวลาทั้งหมดคำนวณเป็น Asia/Bangkok (UTC+7) ไม่ขึ้นกับ time zone ของเครื่อง
 

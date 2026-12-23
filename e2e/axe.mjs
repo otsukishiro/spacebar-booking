@@ -1,7 +1,6 @@
 // Runs axe-core on every page and the main dialogs/modes, at desktop and mobile size.
-import { createRequire } from "node:module";
+import { launch } from "./browser.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
-const { chromium } = createRequire("/opt/node-tools/")("playwright");
 const axeSource = readFileSync(new URL("../node_modules/axe-core/axe.min.js", import.meta.url), "utf8");
 const BASE = process.env.BASE_URL ?? "http://localhost:3100";
 const VIEWS = [
@@ -13,7 +12,7 @@ const VIEWS = [
   ["/staff", "เจ้าหน้าที่", async () => {}],
   ["/staff", "dialog ยืนยันยกเลิก", async (p) => { await p.getByRole("button", { name: "รายละเอียด" }).first().click(); await p.getByRole("dialog").getByRole("button", { name: "ยกเลิกการจอง" }).click(); }],
 ];
-const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
+const browser = await launch();
 const results = [];
 await Promise.all([["desktop", 1280, 800], ["mobile", 390, 844]].map(async ([viewport, width, height]) => {
   const page = await (await browser.newContext({ viewport: { width, height }, timezoneId: "Asia/Bangkok" })).newPage();

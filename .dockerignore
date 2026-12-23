@@ -1,0 +1,11 @@
+.git
+.github
+.next
+.vercel
+.env*
+node_modules
+deploy
+docs
+e2e
+*.md
+*.tsbuildinfo

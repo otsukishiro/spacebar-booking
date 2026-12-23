@@ -1,9 +1,6 @@
 // End-to-end check at desktop and mobile sizes. Run: BASE_URL=http://localhost:3100 node e2e/run.mjs
-import { createRequire } from "node:module";
+import { launch } from "./browser.mjs";
 import { mkdirSync, writeFileSync } from "node:fs";
-
-const require = createRequire("/opt/node-tools/");
-const { chromium } = require("playwright");
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3100";
 const OUT = new URL("../docs/screenshots/", import.meta.url).pathname;
@@ -41,7 +38,7 @@ async function unnamedControls(page) {
   });
 }
 
-const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
+const browser = await launch();
 
 for (const vp of VIEWPORTS) {
   const v = vp.name;

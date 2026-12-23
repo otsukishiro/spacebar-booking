@@ -1,8 +1,7 @@
 // Checks the built app against every flow and state in the UX/UI scaffold artifact.
 // Run: BASE_URL=http://localhost:3100 node e2e/ux-spec.mjs
-import { createRequire } from "node:module";
+import { launch } from "./browser.mjs";
 import { writeFileSync } from "node:fs";
-const { chromium } = createRequire("/opt/node-tools/")("playwright");
 const BASE = process.env.BASE_URL ?? "http://localhost:3100";
 const results = [];
 let vpName = "";
@@ -11,7 +10,7 @@ const vis = async (loc) => loc.first().isVisible().catch(() => false);
 const ymd = (offset) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" }).format(new Date(Date.now() + offset * 864e5));
 const nextWeekday = (from, want) => { for (let i = from; i < from + 14; i++) { const d = ymd(i); if (new Date(d + "T12:00:00+07:00").getUTCDay() === want) return d; } };
 
-const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
+const browser = await launch();
 for (const [name, width, height] of [["desktop", 1280, 800], ["mobile", 390, 844]].filter(([n]) => !process.env.VIEWPORT || n === process.env.VIEWPORT)) {
   vpName = name;
   const ctx = await browser.newContext({ viewport: { width, height }, locale: "th-TH", timezoneId: "Asia/Bangkok" });

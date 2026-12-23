@@ -1,8 +1,7 @@
 // Full-lifecycle and edge cases, each in its own browser context, on desktop and mobile.
 // Run: BASE_URL=http://localhost:3100 node e2e/cases.mjs
-import { createRequire } from "node:module";
+import { launch } from "./browser.mjs";
 import { writeFileSync } from "node:fs";
-const { chromium } = createRequire("/opt/node-tools/")("playwright");
 const BASE = process.env.BASE_URL ?? "http://localhost:3100";
 const MIN = 60_000;
 const KEY = "spacebar-demo-v1";
@@ -14,7 +13,7 @@ const D = tomorrow();
 /** A booking for room 1 tomorrow 14:00-16:00 (free in the seed), overridable per case. */
 const booking = (o = {}) => ({ id: "BK-2001", roomId: 1, customerId: "c-pim", startAt: at(D, "14:00"), endAt: at(D, "16:00"), status: "confirmed", totalAmount: 600, depositAmount: 180, depositStatus: "paid", slipRejectedCount: 0, requiresOwnerApproval: false, requiresStaffReview: false, createdAt: Date.now(), rescheduleCount: 0, history: [{ at: Date.now(), to: "confirmed", by: "staff" }], messages: [], ...o });
 
-const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
+const browser = await launch();
 const results = [];
 
 function helpers(page) {
