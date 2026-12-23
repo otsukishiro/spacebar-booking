@@ -1,0 +1,959 @@
+{
+  "ranAt": "2026-12-23T05:10:04.194Z",
+  "total": 136,
+  "failed": 0,
+  "results": [
+    {
+      "vp": "desktop",
+      "section": "2 IA",
+      "name": "เมนู จองห้อง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "2 IA",
+      "name": "เมนู การจองของฉัน",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "2 IA",
+      "name": "เมนู สำหรับเจ้าหน้าที่",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "2 IA",
+      "name": "แผงเดโม",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "3 flow",
+      "name": "1 เลือกวัน: ช่องวันที่ + ปุ่มวันด่วน",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "3 flow",
+      "name": "2 ระยะเวลา 1–4 ชม. ทีละ 30 นาที (7 ตัวเลือก)",
+      "pass": true,
+      "detail": "found 7"
+    },
+    {
+      "vp": "desktop",
+      "section": "3 flow",
+      "name": "3 ห้องว่าง 4 ห้อง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "wire 4.1",
+      "name": "desktop: การ์ดห้อง 2×2 พร้อมป้ายว่าง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "wire 4.1",
+      "name": "ช่องไม่ว่างมีลาย/ขีดฆ่า ไม่พึ่งสี",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "wire 4.1",
+      "name": "ตัวอธิบายสัญลักษณ์ (legend)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "3 flow",
+      "name": "4 สรุป: ราคารวม",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "3 flow",
+      "name": "4 สรุป: มัดจำตอนนี้",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "3 flow",
+      "name": "4 สรุป: ชำระที่ร้าน",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "3 flow",
+      "name": "4 สรุป: เงื่อนไขสำคัญ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "3 flow",
+      "name": "4 สรุป: หลังกดส่ง:",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "3 flow",
+      "name": "4 สรุป: รอเจ้าของร้านยืนยัน",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "wire 4.1",
+      "name": "สรุป sticky ฝั่งขวา",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "8 states",
+      "name": "ปุ่มส่งหมุน 'กำลังส่งคำขอ…'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "wire 4.2",
+      "name": "ผลลัพธ์: stepper ขั้น 3 + สถานะ + ขั้นตอนถัดไป + 2 ปุ่ม",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "wire 4.2",
+      "name": "หน้ารายละเอียด: QR",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "wire 4.2",
+      "name": "หน้ารายละเอียด: นับถอยหลัง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "wire 4.2",
+      "name": "หน้ารายละเอียด: จัดการการจอง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "wire 4.2",
+      "name": "หน้ารายละเอียด: ความคืบหน้า",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "wire 4.2",
+      "name": "หน้ารายละเอียด: ข้อความ LINE",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "wire 4.2",
+      "name": "หน้ารายละเอียด: ปุ่มเลื่อน",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "wire 4.2",
+      "name": "หน้ารายละเอียด: ปุ่มยกเลิก",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "flow",
+      "name": "dialog เลื่อน: วันที่/ห้อง/เวลาเริ่มที่ว่าง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "flow",
+      "name": "เลื่อนสำเร็จ → toast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "rules",
+      "name": "dialog ยกเลิกบอกผลต่อมัดจำ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "3 flow",
+      "name": "7 จ่ายมัดจำ: ส่งสลิป → 'ได้รับสลิปแล้ว'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "6 rules",
+      "name": "12-27 10:00-12:00 → ร้านปิดวันอาทิตย์",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "6 rules",
+      "name": "12-30 07:00-09:00 → นอกเวลาทำการ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "6 rules",
+      "name": "12-30 19:00-21:00 → นอกเวลาทำการ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "6 rules",
+      "name": "12-30 10:10-12:10 → ตรงรอบ 30 นาที",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "6 rules",
+      "name": "12-30 10:00-10:30 → จองขั้นต่ำ 1 ชั่วโมง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "6 rules",
+      "name": "12-30 09:00-14:00 → ไม่เกิน 4 ชั่วโมง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "6 rules",
+      "name": "02-06 10:00-12:00 → ไม่เกิน 30 วัน",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "6 rules",
+      "name": "12-23 00:00-01:00 → ล่วงหน้าอย่างน้อย 1 ชั่วโมง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "6 rules",
+      "name": "12-23 00:00-01:00 → นอกเวลาทำการ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "6 rules",
+      "name": "12-30 12:00-10:00 → เวลาสิ้นสุดต้องหลังเวลาเริ่ม",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "6 rules",
+      "name": "ช่องที่ชนการจองเดิม → 'มีการจองแล้ว'",
+      "pass": true,
+      "detail": "ห้อง 4 10:30 ไม่ว่าง มีการจองแล้ว"
+    },
+    {
+      "vp": "desktop",
+      "section": "6 rules",
+      "name": "ช่องหลังการจอง 30 นาที → 'เว้นเวลาทำความสะอาด'",
+      "pass": true,
+      "detail": "ห้อง 4 13:00 ไม่ว่าง เว้นเวลาทำความสะอาด"
+    },
+    {
+      "vp": "desktop",
+      "section": "6 rules",
+      "name": "ช่องหลังเว้นเวลาแล้ว → ว่าง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "6 rules",
+      "name": "ผ่านเงื่อนไข → 'จองได้'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "6 rules",
+      "name": "องค์กร: ตัวเลือกถึง 8 ชม. ติดป้ายรออนุมัติ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "6 rules",
+      "name": "สมาชิก: ไม่ต้องมัดจำ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "6 rules",
+      "name": "สมาชิก: ยืนยันทันที",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "rules",
+      "name": "ยกเลิก/เลื่อนฟรีเมื่อเหลือเวลาเกิน 4 ชม.",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "rules",
+      "name": "น้อยกว่า 4 ชม.: เตือน + ปุ่มเลื่อนหาย",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "flow",
+      "name": "ภายใน 1 ชม.: ปุ่มยืนยันว่าจะมา",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "flow",
+      "name": "ยืนยันแล้ว → สถานะ 'ลูกค้ายืนยันมา'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "wire 4.3",
+      "name": "ตัวเลขสรุป: จองวันนี้",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "wire 4.3",
+      "name": "ตัวเลขสรุป: รออนุมัติ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "wire 4.3",
+      "name": "ตัวเลขสรุป: สลิปรอตรวจ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "wire 4.3",
+      "name": "ตัวเลขสรุป: กำลังใช้ห้อง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "wire 4.3",
+      "name": "คิวงานจัดกลุ่ม + ปุ่มหลักในแถว",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "wire 4.3",
+      "name": "desktop: grid ห้อง×เวลา",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "wire 4.3",
+      "name": "รายชื่อลูกค้าที่ต้องตรวจ (แบงค์)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "6 rules",
+      "name": "องค์กรเกิน 4 ชม.: พนักงานเห็นว่าต้องเป็นเจ้าของ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "6 rules",
+      "name": "พนักงานกดอนุมัติองค์กร → ถูกปฏิเสธ (error toast)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "6 rules",
+      "name": "เจ้าของอนุมัติองค์กรได้ → ไปรอมัดจำ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "wire 4.3",
+      "name": "เช็กอินจากคิว",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "8 states",
+      "name": "รายละเอียด: ไม่พบการจอง + ลิงก์กลับ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "8 states",
+      "name": "จองห้อง: skeleton ตอนโหลด",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "8 states",
+      "name": "การจองของฉัน: ว่าง → 'ยังไม่มีการจอง' + ปุ่มจองห้อง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "8 states",
+      "name": "เจ้าหน้าที่: ไม่มีงานค้าง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "9 a11y",
+      "name": "ลิงก์ข้ามไปเนื้อหาหลัก",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "desktop",
+      "section": "9 a11y",
+      "name": "Tab แรกโฟกัสลิงก์ข้าม",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "2 IA",
+      "name": "เมนู จองห้อง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "2 IA",
+      "name": "เมนู การจองของฉัน",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "2 IA",
+      "name": "เมนู สำหรับเจ้าหน้าที่",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "2 IA",
+      "name": "แผงเดโม",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "3 flow",
+      "name": "1 เลือกวัน: ช่องวันที่ + ปุ่มวันด่วน",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "3 flow",
+      "name": "2 ระยะเวลา 1–4 ชม. ทีละ 30 นาที (7 ตัวเลือก)",
+      "pass": true,
+      "detail": "found 7"
+    },
+    {
+      "vp": "mobile",
+      "section": "3 flow",
+      "name": "3 ห้องว่าง 4 ห้อง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "wire 4.1",
+      "name": "มือถือ: แท็บห้องพร้อมจำนวนว่าง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "wire 4.1",
+      "name": "ช่องไม่ว่างมีลาย/ขีดฆ่า ไม่พึ่งสี",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "wire 4.1",
+      "name": "ตัวอธิบายสัญลักษณ์ (legend)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "3 flow",
+      "name": "4 สรุป: ราคารวม",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "3 flow",
+      "name": "4 สรุป: มัดจำตอนนี้",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "3 flow",
+      "name": "4 สรุป: ชำระที่ร้าน",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "3 flow",
+      "name": "4 สรุป: เงื่อนไขสำคัญ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "3 flow",
+      "name": "4 สรุป: หลังกดส่ง:",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "3 flow",
+      "name": "4 สรุป: รอเจ้าของร้านยืนยัน",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "wire 4.1",
+      "name": "แถบล่างมือถือพาไปสรุป",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "8 states",
+      "name": "ปุ่มส่งหมุน 'กำลังส่งคำขอ…'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "wire 4.2",
+      "name": "ผลลัพธ์: stepper ขั้น 3 + สถานะ + ขั้นตอนถัดไป + 2 ปุ่ม",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "wire 4.2",
+      "name": "หน้ารายละเอียด: QR",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "wire 4.2",
+      "name": "หน้ารายละเอียด: นับถอยหลัง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "wire 4.2",
+      "name": "หน้ารายละเอียด: จัดการการจอง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "wire 4.2",
+      "name": "หน้ารายละเอียด: ความคืบหน้า",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "wire 4.2",
+      "name": "หน้ารายละเอียด: ข้อความ LINE",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "wire 4.2",
+      "name": "หน้ารายละเอียด: ปุ่มเลื่อน",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "wire 4.2",
+      "name": "หน้ารายละเอียด: ปุ่มยกเลิก",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "flow",
+      "name": "dialog เลื่อน: วันที่/ห้อง/เวลาเริ่มที่ว่าง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "flow",
+      "name": "เลื่อนสำเร็จ → toast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "rules",
+      "name": "dialog ยกเลิกบอกผลต่อมัดจำ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "3 flow",
+      "name": "7 จ่ายมัดจำ: ส่งสลิป → 'ได้รับสลิปแล้ว'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "6 rules",
+      "name": "12-27 10:00-12:00 → ร้านปิดวันอาทิตย์",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "6 rules",
+      "name": "12-30 07:00-09:00 → นอกเวลาทำการ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "6 rules",
+      "name": "12-30 19:00-21:00 → นอกเวลาทำการ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "6 rules",
+      "name": "12-30 10:10-12:10 → ตรงรอบ 30 นาที",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "6 rules",
+      "name": "12-30 10:00-10:30 → จองขั้นต่ำ 1 ชั่วโมง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "6 rules",
+      "name": "12-30 09:00-14:00 → ไม่เกิน 4 ชั่วโมง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "6 rules",
+      "name": "02-06 10:00-12:00 → ไม่เกิน 30 วัน",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "6 rules",
+      "name": "12-23 00:00-01:00 → ล่วงหน้าอย่างน้อย 1 ชั่วโมง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "6 rules",
+      "name": "12-23 00:00-01:00 → นอกเวลาทำการ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "6 rules",
+      "name": "12-30 12:00-10:00 → เวลาสิ้นสุดต้องหลังเวลาเริ่ม",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "6 rules",
+      "name": "ช่องที่ชนการจองเดิม → 'มีการจองแล้ว'",
+      "pass": true,
+      "detail": "ห้อง 4 10:30 ไม่ว่าง มีการจองแล้ว"
+    },
+    {
+      "vp": "mobile",
+      "section": "6 rules",
+      "name": "ช่องหลังการจอง 30 นาที → 'เว้นเวลาทำความสะอาด'",
+      "pass": true,
+      "detail": "ห้อง 4 13:00 ไม่ว่าง เว้นเวลาทำความสะอาด"
+    },
+    {
+      "vp": "mobile",
+      "section": "6 rules",
+      "name": "ช่องหลังเว้นเวลาแล้ว → ว่าง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "6 rules",
+      "name": "ผ่านเงื่อนไข → 'จองได้'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "6 rules",
+      "name": "องค์กร: ตัวเลือกถึง 8 ชม. ติดป้ายรออนุมัติ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "6 rules",
+      "name": "สมาชิก: ไม่ต้องมัดจำ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "6 rules",
+      "name": "สมาชิก: ยืนยันทันที",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "rules",
+      "name": "ยกเลิก/เลื่อนฟรีเมื่อเหลือเวลาเกิน 4 ชม.",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "rules",
+      "name": "น้อยกว่า 4 ชม.: เตือน + ปุ่มเลื่อนหาย",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "flow",
+      "name": "ภายใน 1 ชม.: ปุ่มยืนยันว่าจะมา",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "flow",
+      "name": "ยืนยันแล้ว → สถานะ 'ลูกค้ายืนยันมา'",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "wire 4.3",
+      "name": "ตัวเลขสรุป: จองวันนี้",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "wire 4.3",
+      "name": "ตัวเลขสรุป: รออนุมัติ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "wire 4.3",
+      "name": "ตัวเลขสรุป: สลิปรอตรวจ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "wire 4.3",
+      "name": "ตัวเลขสรุป: กำลังใช้ห้อง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "wire 4.3",
+      "name": "คิวงานจัดกลุ่ม + ปุ่มหลักในแถว",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "wire 4.3",
+      "name": "มือถือ: ตารางเป็นรายการ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "wire 4.3",
+      "name": "รายชื่อลูกค้าที่ต้องตรวจ (แบงค์)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "6 rules",
+      "name": "องค์กรเกิน 4 ชม.: พนักงานเห็นว่าต้องเป็นเจ้าของ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "6 rules",
+      "name": "พนักงานกดอนุมัติองค์กร → ถูกปฏิเสธ (error toast)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "6 rules",
+      "name": "เจ้าของอนุมัติองค์กรได้ → ไปรอมัดจำ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "wire 4.3",
+      "name": "เช็กอินจากคิว",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "8 states",
+      "name": "รายละเอียด: ไม่พบการจอง + ลิงก์กลับ",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "8 states",
+      "name": "จองห้อง: skeleton ตอนโหลด",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "8 states",
+      "name": "การจองของฉัน: ว่าง → 'ยังไม่มีการจอง' + ปุ่มจองห้อง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "8 states",
+      "name": "เจ้าหน้าที่: ไม่มีงานค้าง",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "9 a11y",
+      "name": "ลิงก์ข้ามไปเนื้อหาหลัก",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "vp": "mobile",
+      "section": "9 a11y",
+      "name": "Tab แรกโฟกัสลิงก์ข้าม",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}
