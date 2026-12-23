@@ -1,6 +1,6 @@
-import { RULES } from "./constants";
+import { ROOMS, RULES } from "./constants";
 import { validateRequest } from "./rules";
-import { MINUTE, atLocal } from "./time";
+import { MINUTE, addDays, atLocal, dateKey } from "./time";
 import type { Customer, RuleCode, RuleContext } from "./types";
 
 export type SlotReason = "booked" | "buffer" | "closing" | "too_soon" | "too_far";
@@ -65,4 +65,14 @@ export function slotsForRoom(
 
 export function countAvailable(slots: Slot[]): number {
   return slots.filter((s) => s.available).length;
+}
+
+/** The first day, from today on, with a start time this customer can book in any room. Today if there is none. */
+export function firstBookableDay(durationMinutes: number, customer: Customer, ctx: RuleContext): string {
+  const today = dateKey(ctx.now);
+  for (let i = 0; i <= RULES.maxAdvanceDays; i++) {
+    const day = addDays(today, i);
+    if (ROOMS.some((room) => slotsForRoom(room.id, day, durationMinutes, customer, ctx).some((s) => s.available))) return day;
+  }
+  return today;
 }

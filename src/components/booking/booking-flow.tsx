@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { RULES, ROOMS } from "@/lib/constants";
-import type { Slot } from "@/lib/availability";
+import { firstBookableDay, type Slot } from "@/lib/availability";
 import { formatBaht } from "@/lib/pricing";
 import { dayStatus, validateRequest } from "@/lib/rules";
-import { MINUTE, addDays, dateKey, formatBookingWhen, formatRange, localParts, weekdayOf } from "@/lib/time";
+import { MINUTE, addDays, formatBookingWhen, formatRange, weekdayOf } from "@/lib/time";
 import type { Booking, Room, RuleViolation } from "@/lib/types";
 import { useStore } from "@/store/booking-store";
 import { Button } from "@/components/ui/button";
@@ -20,13 +20,7 @@ import { ManualBooking, toRequest, type ManualInput } from "./manual-booking";
 
 type Mode = "grid" | "manual";
 
-function defaultDay(now: number): string {
-  const today = dateKey(now);
-  const p = localParts(now);
-  let day = p.hour >= 18 ? addDays(today, 1) : today;
-  if (weekdayOf(day) === RULES.closedWeekday) day = addDays(day, 1);
-  return day;
-}
+const DEFAULT_DURATION = 120;
 
 const FLOW_STEPS = ["เลือกห้องและเวลา", "ส่งคำขอ", "ผลการจอง"] as const;
 
@@ -59,7 +53,7 @@ function BookingFlowForCustomer() {
   const now = Math.floor(preciseNow / MINUTE) * MINUTE;
 
   const [day, setDay] = useState<string | null>(null);
-  const [duration, setDuration] = useState(120);
+  const [duration, setDuration] = useState(DEFAULT_DURATION);
   const [mode, setMode] = useState<Mode>("grid");
   const [picked, setPicked] = useState<{ room: Room; slot: Slot } | null>(null);
   const [manual, setManual] = useState<ManualInput>({ roomId: 1, start: "10:00", end: "12:00" });
@@ -68,8 +62,12 @@ function BookingFlowForCustomer() {
   const [result, setResult] = useState<Booking | null>(null);
   const [loadedKey, setLoadedKey] = useState("");
 
-  // Choose the first sensible day once the clock is known.
-  const effectiveDay = day ?? (ready ? defaultDay(now) : null);
+  // Until the customer picks a day, open on the first one that still has a free slot.
+  const suggestedDay = useMemo(
+    () => (ready ? firstBookableDay(DEFAULT_DURATION, currentCustomer, { bookings, now }) : null),
+    [ready, currentCustomer, bookings, now],
+  );
+  const effectiveDay = day ?? suggestedDay;
 
   const options = durationOptions(currentCustomer);
   const effectiveDuration = options.includes(duration) ? duration : options[options.length > 1 ? 2 : 0];
