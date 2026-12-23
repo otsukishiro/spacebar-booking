@@ -17,6 +17,9 @@ function check(viewport, name, ok, detail = "") {
   console.log(`${ok ? "PASS" : "FAIL"} [${viewport}] ${name}${detail ? " — " + detail : ""}`);
 }
 
+/** Visible within 5 s: pages first render a skeleton while the saved data loads. */
+const appears = (locator) => locator.first().waitFor({ timeout: 5000 }).then(() => true, () => false);
+
 async function overflow(page) {
   return page.evaluate(() => {
     const el = document.scrollingElement;
@@ -94,7 +97,7 @@ for (const vp of VIEWPORTS) {
   await page.screenshot({ path: `${OUT}${v}-4-selected.png`, fullPage: true });
   await page.getByRole("button", { name: "ส่งคำขอจอง" }).click();
   check(v, "submit shows loading", await page.getByRole("button", { name: "กำลังส่งคำขอ…" }).isVisible().catch(() => false));
-  await page.getByRole("heading", { name: /^การจอง BK-/ }).waitFor();
+  const bookingId = (await page.getByRole("heading", { name: /^การจอง BK-/ }).innerText()).match(/BK-\d+/)[0];
   check(v, "result shows pending-deposit status", await page.getByText("รอมัดจำ").first().isVisible());
   await page.screenshot({ path: `${OUT}${v}-5-result.png`, fullPage: true });
 
@@ -113,14 +116,14 @@ for (const vp of VIEWPORTS) {
   // 6. My bookings
   await page.goto(`${BASE}/bookings`);
   await page.getByRole("heading", { name: "การจองของฉัน" }).waitFor();
-  check(v, "my bookings lists the new booking", (await page.getByRole("link", { name: /BK-/ }).count()) > 0);
+  check(v, "my bookings lists the new booking", await appears(page.getByRole("link", { name: new RegExp(bookingId) })));
   check(v, "no horizontal overflow on list", (await overflow(page)) <= 0);
   await page.screenshot({ path: `${OUT}${v}-7-my-bookings.png`, fullPage: true });
 
   // 7. Staff: verify the slip, check-in, no-show
   await page.goto(`${BASE}/staff`);
   await page.getByRole("heading", { name: /งานที่ต้องจัดการ/ }).waitFor();
-  check(v, "staff schedule visible", await (v === "desktop" ? page.getByRole("button", { name: /ห้อง 1 .*10:00/ }).first() : page.getByRole("list").filter({ hasText: "BK-1004" }).first()).isVisible());
+  check(v, "staff schedule visible", await appears(v === "desktop" ? page.getByRole("button", { name: /ห้อง 1 .*10:00/ }) : page.getByRole("list").filter({ hasText: "BK-1004" })));
   check(v, "no horizontal overflow on staff", (await overflow(page)) <= 0, `overflow=${await overflow(page)}`);
   await page.screenshot({ path: `${OUT}${v}-8-staff.png`, fullPage: true });
   await page.getByRole("button", { name: "ยืนยันสลิป" }).first().click();
@@ -140,7 +143,7 @@ for (const vp of VIEWPORTS) {
   const hoursNow = await page.evaluate(() => new Date().getHours() + new Date().getMinutes() / 60);
   for (let i = 0; i < Math.max(4, Math.ceil(10.6 - hoursNow)); i++) await page.getByRole("button", { name: "+1 ชม." }).click();
   const noShowBtn = page.getByRole("button", { name: "บันทึก no-show" }).first();
-  check(v, "time travel surfaces no-show queue", await noShowBtn.isVisible().catch(() => false));
+  check(v, "time travel surfaces no-show queue", await appears(noShowBtn));
 
   // 9. Accessibility sanity
   for (const path of ["/", "/bookings", "/staff"]) {
