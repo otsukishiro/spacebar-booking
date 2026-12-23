@@ -23,25 +23,41 @@ GitHub Actions: ตรวจ → build → เทสต์ใน container → g
 
 Token คือรหัสผ่านของ tunnel ใส่บน VM เท่านั้น ห้ามใส่ใน repo, แชท หรือภาพหน้าจอ
 
-## 3. VM
-ใช้ Ubuntu LTS หรือ Debian ได้ทั้ง amd64 และ arm64 ตัวอย่างบน Google Cloud:
+## 3. Google Cloud: สร้าง VM และรันระบบ
+เตรียมในหน้าเว็บก่อน
+1. https://console.cloud.google.com → สร้าง project ใหม่ แล้วผูก Billing account (ต้องใช้บัตร แม้ใช้แค่ free tier)
+2. Billing → Budgets & alerts → ตั้งงบ 1 USD พร้อมเตือนทางอีเมล (เตือนอย่างเดียว ไม่ได้ตัดการใช้งาน)
 
-1. Compute Engine → Create instance: `e2-micro`, region `us-west1`, `us-central1` หรือ `us-east1`, Standard persistent disk ไม่เกิน 30 GB (นอกเงื่อนไขนี้ไม่ฟรี)
-2. ไม่ต้องติ๊ก Allow HTTP/HTTPS traffic
-3. VPC network → Firewall: ลบ `default-allow-ssh` และ `default-allow-rdp` แล้วเพิ่มกฎ TCP 22 จาก `35.235.240.0/20` (IAP) เท่านั้น ปุ่ม SSH ในหน้าเว็บยังใช้ได้
-4. Billing → Budgets & alerts: ตั้งเตือนไว้ เผื่อมีค่าใช้จ่ายนอก free tier เช่น external IP
-
-## 4. รันระบบ
-ก่อนครั้งแรก: ให้ workflow **CI/CD** ผ่านหนึ่งรอบ แล้วตั้ง package `spacebar-booking` ใน GitHub (Packages → Package settings → Change visibility) เป็น **Public** เพื่อให้ VM ดึงได้โดยไม่ต้องมี token
+จากนั้นกดไอคอน **Cloud Shell** (`>_`) มุมขวาบน แล้วรัน
 
 ```bash
-sudo apt-get update && sudo apt-get install -y git
 git clone https://github.com/otsukishiro/spacebar-booking.git
 cd spacebar-booking
-sudo bash deploy/setup.sh     # ถาม tunnel token แล้วทำที่เหลือให้
+bash deploy/gcp.sh PROJECT_ID      # เปลี่ยนเป็น Project ID ของคุณ
 ```
 
-สคริปต์ติดตั้ง Docker, เพิ่ม swap 1 GB, เปิดอัปเดตความปลอดภัยอัตโนมัติ, ขึ้น release แรก และตั้ง timer รันซ้ำได้
+สคริปต์ [`deploy/gcp.sh`](../deploy/gcp.sh) สร้างสิ่งเหล่านี้ และรันซ้ำได้
+
+| สิ่งที่สร้าง | ค่า | เหตุผล |
+|---|---|---|
+| VM | `e2-micro`, `us-west1`, disk standard 30 GB | เงื่อนไข free tier |
+| Network แยก | `spacebar` | ไม่รับกฎเปิด SSH/RDP ของ network `default` |
+| Firewall | TCP 22 จาก `35.235.240.0/20` เท่านั้น | SSH ผ่าน Identity-Aware Proxy ต้องล็อกอิน Google |
+| Service account | ไม่มี | VM ถูกเจาะก็เรียก GCP API ไม่ได้ |
+
+แล้ว SSH เข้าไปรัน [`deploy/setup.sh`](../deploy/setup.sh) ซึ่งถาม tunnel token, ติดตั้ง Docker, เพิ่ม swap 1 GB, เปิดอัปเดตความปลอดภัยอัตโนมัติ, ขึ้น release แรก และตั้ง timer
+
+เข้าเครื่องภายหลัง: `gcloud compute ssh spacebar --zone us-west1-b --tunnel-through-iap`
+
+ค่าใช้จ่ายที่อาจเกิดนอก free tier: external IPv4 และข้อมูลขาออกเกิน 1 GB/เดือน ให้ดูที่ Billing → Reports หลังรันไปหนึ่งวัน
+
+เลิกใช้: ลบทั้ง project ที่ IAM & Admin → Settings → Shut down
+
+### Cloud เจ้าอื่น
+VM ที่เป็น Ubuntu หรือ Debian (amd64/arm64) ใช้ได้เหมือนกัน: clone repo บนเครื่องแล้วรัน `sudo bash deploy/setup.sh`
+
+## 4. Image ต้องเปิดเป็น public
+VM ดึง image โดยไม่มี token ถ้า `setup.sh` ขึ้นว่า `cannot pull` ให้เปิด GitHub → Packages → `spacebar-booking` → Package settings → Change visibility → **Public**
 
 ## 5. เปิด CI/CD ครบวงจร
 GitHub → Settings → Secrets and variables → Actions → **Variables** → เพิ่ม `APP_URL` เช่น `https://spacebar.example.com` (ไม่มี `/` ท้าย)
@@ -83,7 +99,7 @@ sudo journalctl -u spacebar-update -n 50           # ประวัติ relea
 - เครื่องรีบูตหรือแอปล้ม: กลับมาเอง (`restart: unless-stopped` + timer)
 - Release ใหม่ไม่ผ่าน health check: `update.sh` ถอยกลับตัวก่อนหน้าเอง และไม่ลองตัวที่เสียซ้ำ
 - ย้อนเวอร์ชันเอง: `git revert` แล้ว push
-- แก้ `deploy/compose.yaml` หรือ `update.sh`: `git pull` แล้วรัน `setup.sh` บน VM อีกครั้ง
+- แก้ `deploy/compose.yaml` หรือ `update.sh`: `git pull` ใน Cloud Shell แล้วรัน `gcp.sh` อีกครั้ง
 
 ## ความปลอดภัย
 - ไม่มี container ไหนเปิด port สู่เครื่องหรืออินเทอร์เน็ต
