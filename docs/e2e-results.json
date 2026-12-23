@@ -1,0 +1,439 @@
+{
+  "ranAt": "2026-12-23T04:46:55.818Z",
+  "passed": 72,
+  "failed": 0,
+  "results": [
+    {
+      "viewport": "desktop",
+      "name": "loading skeleton shown while searching",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "free slots listed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "no horizontal overflow on home",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "viewport": "desktop",
+      "name": "closed day explained",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "closed day empty state with next action",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "manual validation mentions: ร้านปิดวันอาทิตย์",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "manual validation mentions: นอกเวลาทำการ",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "manual validation mentions: ตรงรอบ 30 นาที",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "manual validation mentions: ไม่เกิน 4 ชั่วโมง",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "summary shows price and deposit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "summary shows key conditions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "submit shows loading",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "result shows pending-deposit status",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "countdown visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "send-slip disabled until a file is chosen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "slip received feedback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "no horizontal overflow on detail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "my bookings lists the new booking",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "no horizontal overflow on list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "staff schedule visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "no horizontal overflow on staff",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "viewport": "desktop",
+      "name": "staff verify slip → success toast",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "booking dialog opens with actions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "dialog closes with Esc",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "time travel surfaces no-show queue",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "one h1 on /",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "landmarks on /",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "all controls have names on /",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "one h1 on /bookings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "landmarks on /bookings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "all controls have names on /bookings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "one h1 on /staff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "landmarks on /staff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "all controls have names on /staff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "html lang=th",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "desktop",
+      "name": "no console/page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "loading skeleton shown while searching",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "free slots listed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "no horizontal overflow on home",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "viewport": "mobile",
+      "name": "closed day explained",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "closed day empty state with next action",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "manual validation mentions: ร้านปิดวันอาทิตย์",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "manual validation mentions: นอกเวลาทำการ",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "manual validation mentions: ตรงรอบ 30 นาที",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "manual validation mentions: ไม่เกิน 4 ชั่วโมง",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "summary shows price and deposit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "summary shows key conditions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "submit shows loading",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "result shows pending-deposit status",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "countdown visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "send-slip disabled until a file is chosen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "slip received feedback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "no horizontal overflow on detail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "my bookings lists the new booking",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "no horizontal overflow on list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "staff schedule visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "no horizontal overflow on staff",
+      "ok": true,
+      "detail": "overflow=0"
+    },
+    {
+      "viewport": "mobile",
+      "name": "staff verify slip → success toast",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "booking dialog opens with actions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "dialog closes with Esc",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "time travel surfaces no-show queue",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "one h1 on /",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "landmarks on /",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "all controls have names on /",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "one h1 on /bookings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "landmarks on /bookings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "all controls have names on /bookings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "one h1 on /staff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "landmarks on /staff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "all controls have names on /staff",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "html lang=th",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "viewport": "mobile",
+      "name": "no console/page errors",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
