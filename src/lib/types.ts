@@ -67,6 +67,8 @@ export interface Booking {
   customerConfirmedAt?: number;
   checkedInAt?: number;
   rescheduleCount: number;
+  /** Start time the reminder was sent for; a rescheduled booking no longer matches, so it is reminded again. */
+  remindedFor?: number;
   history: StatusEvent[];
   messages: LineMessage[];
 }

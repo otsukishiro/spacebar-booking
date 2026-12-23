@@ -17,6 +17,7 @@ import type { Actor, Booking, BookingRequest, Customer, RuleViolation, StaffRole
 import {
   applyEvent,
   createBooking,
+  sendReminders,
   sweepExpired,
   type BookingEvent,
 } from "@/lib/workflow";
@@ -64,7 +65,7 @@ function reducer(state: State, action: Action): State {
     case "set_session":
       return { ...state, session: { ...state.session, ...action.session } };
     case "sweep": {
-      const bookings = sweepExpired(state.bookings, state.customers, action.now);
+      const bookings = sendReminders(sweepExpired(state.bookings, state.customers, action.now), action.now);
       return bookings === state.bookings ? state : { ...state, bookings };
     }
   }

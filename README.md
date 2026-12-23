@@ -36,6 +36,7 @@ BASE_URL=http://localhost:3100 npm run e2e   # ทุกชุดในเบร
 | ห้ามทับ + เว้น 30 นาทีทำความสะอาด | `OVERLAP`, `BUFFER_CLASH` |
 | มัดจำ 30% (สมาชิกยกเว้น), ส่งสลิปใน 30 นาที | `quote`, `createBooking`, `sweepExpired` |
 | ยกเลิก/เลื่อนฟรีถึง 4 ชม., หลังจากนั้นริบมัดจำ | `cancelOutcome`, `canReschedule` |
+| เตือนใน LINE 1 ชม. ก่อนเริ่ม ให้ลูกค้ายืนยันว่าจะมา | `sendReminders`, `canCustomerConfirm` |
 | no-show หลังเลยเวลา 30 นาที, ครบ 2 ครั้งใน 90 วัน ต้องตรวจก่อน | `canMarkNoShow`, `isFlagged` |
 
 โค้ด: `src/lib` (logic ล้วน ไม่แตะ React) · `src/store` (state + localStorage) · `src/components` (UI แยกตามบทบาท) · `src/app` (routes)
@@ -47,7 +48,7 @@ BASE_URL=http://localhost:3100 npm run e2e   # ทุกชุดในเบร
 - ไม่ระบุความจุห้อง/ระดับสมาชิก/กติกาองค์กรเพิ่ม เพราะยังไม่มีใน requirement
 - ไม่มีระบบล็อกอิน: การสลับผู้ใช้/บทบาทในแผงเดโมเป็นการจำลอง ไม่ใช่การควบคุมสิทธิ์จริง
 - สคริปต์ e2e อ้าง path ของ Playwright/Chromium ในเครื่องที่ใช้พัฒนา ถ้ารันที่อื่นต้องแก้ path สองจุดต้นไฟล์
-- การชำระเงิน, QR PromptPay, LINE OA เป็นการจำลอง ไม่มีการเรียกระบบจริง
+- การชำระเงิน, QR PromptPay, LINE OA เป็นการจำลอง ไม่มีการเรียกระบบจริง (ข้อความเตือนสร้างขึ้นตอนที่มีคนเปิดเว็บอยู่ และแสดงในหน้ารายละเอียดการจอง)
 - เวลาทั้งหมดคำนวณเป็น Asia/Bangkok (UTC+7) ไม่ขึ้นกับ time zone ของเครื่อง
 
 เอกสารกระบวนการทำงานกับ AI และผลทดสอบ: [`docs/AI_ITERATION.md`](docs/AI_ITERATION.md)

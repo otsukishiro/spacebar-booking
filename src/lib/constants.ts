@@ -23,6 +23,8 @@ export const RULES = {
   noShowGraceMinutes: 30,
   /** ASSUMPTION: Hackathon #1 did not say how early staff may check a customer in. */
   checkInOpensMinutes: 60,
+  /** LINE reminder asking the customer to confirm, and when that confirmation opens. */
+  reminderMinutes: 60,
   noShowThreshold: 2,
   noShowWindowDays: 90,
   /** PLACEHOLDER: pricing was not defined in Hackathon #1. Owner must confirm. */

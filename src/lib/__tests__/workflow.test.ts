@@ -3,7 +3,7 @@ import { isFlagged } from "../rules";
 import { quote } from "../pricing";
 import { buildSeed } from "../seed";
 import { MINUTE } from "../time";
-import { applyEvent, cancelOutcome, createBooking, sweepExpired, type BookingEvent } from "../workflow";
+import { applyEvent, cancelOutcome, createBooking, sendReminders, sweepExpired, type BookingEvent } from "../workflow";
 import type { Actor, Booking, Customer } from "../types";
 import { CORPORATE, MEMBER, NOW, REGULAR, customer, make, req } from "./helpers";
 
@@ -92,6 +92,32 @@ describe("deposit slip flow", () => {
     expect(swept[0].status).toBe("expired");
     expect(swept[0].depositStatus).toBe("void");
     expect(swept[1].status).toBe("pending_deposit");
+  });
+});
+
+describe("one-hour reminder", () => {
+  const start = req("2027-01-08", 10, 12).startAt;
+  const booked = (): Booking => ({ ...make(REGULAR, req("2027-01-08", 10, 12)), status: "confirmed", depositStatus: "paid" });
+  const reminders = (b: Booking) => b.messages.filter((m) => m.text.startsWith("เตือนการจอง")).length;
+
+  it("is sent once, from one hour before the start", () => {
+    const list = [booked()];
+    expect(sendReminders(list, start - 61 * MINUTE)).toBe(list);
+    const sent = sendReminders(list, start - 60 * MINUTE);
+    expect(reminders(sent[0])).toBe(1);
+    expect(sendReminders(sent, start - 59 * MINUTE)).toBe(sent);
+  });
+  it("is not sent after the start, or when it is not awaiting confirmation", () => {
+    const late = [booked()];
+    expect(sendReminders(late, start)).toBe(late);
+    for (const status of ["cancelled", "customer_confirmed", "pending_deposit"] as const) {
+      const list = [{ ...booked(), status }];
+      expect(sendReminders(list, start - 30 * MINUTE)).toBe(list);
+    }
+  });
+  it("is sent again for the new time after a reschedule", () => {
+    const moved = [{ ...booked(), remindedFor: start - 24 * 60 * MINUTE }];
+    expect(reminders(sendReminders(moved, start - 30 * MINUTE)[0])).toBe(1);
   });
 });
 

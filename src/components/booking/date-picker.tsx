@@ -29,7 +29,8 @@ export function DatePicker({ value, now, onChange }: Props) {
           : null;
 
   return (
-    <div>
+    // min-w-0: a grid item otherwise grows to fit the scrolling chips and overflows narrow phones.
+    <div className="min-w-0">
       <label htmlFor="booking-date" className="block font-semibold">วันที่</label>
       <input
         id="booking-date"

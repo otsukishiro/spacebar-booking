@@ -140,7 +140,7 @@ export function canCheckIn(booking: Booking, now: number): boolean {
 }
 
 export function canCustomerConfirm(booking: Booking, now: number): boolean {
-  return booking.status === "confirmed" && now >= booking.startAt - 60 * MINUTE && now <= noShowAllowedAt(booking);
+  return booking.status === "confirmed" && now >= booking.startAt - RULES.reminderMinutes * MINUTE && now <= noShowAllowedAt(booking);
 }
 
 function withMessage(b: Booking, at: number, text: string): Booking {
@@ -339,6 +339,22 @@ export function sweepExpired(bookings: Booking[], customers: Customer[], now: nu
     if (!result.ok) return b;
     changed = true;
     return result.booking;
+  });
+  return changed ? next : bookings;
+}
+
+/** Sends the one-hour reminder once per start time. Returns the same array if nothing changed. */
+export function sendReminders(bookings: Booking[], now: number): Booking[] {
+  let changed = false;
+  const next = bookings.map((b) => {
+    const due = b.status === "confirmed" && now >= b.startAt - RULES.reminderMinutes * MINUTE && now < b.startAt;
+    if (!due || b.remindedFor === b.startAt) return b;
+    changed = true;
+    return withMessage(
+      { ...b, remindedFor: b.startAt },
+      now,
+      `เตือนการจอง ${b.id}: วันนี้ ${formatRange(b.startAt, b.endAt)} น. กรุณากดยืนยันว่าจะมาในหน้านี้`,
+    );
   });
   return changed ? next : bookings;
 }

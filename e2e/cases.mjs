@@ -197,6 +197,41 @@ const CASES = {
     await page.getByRole("timer").waitFor(); await page.reload();
     await page.getByRole("timer").waitFor({ timeout: 4000 });
   },
+  "เตือนใน LINE ก่อนเริ่ม 1 ชม. ครั้งเดียว แล้วลูกค้ายืนยันได้": async (page, h) => {
+    await h.state({ add: [booking()], clock: at(D, "13:05") }, "/bookings/BK-2001");
+    const reminder = page.getByText(/^เตือนการจอง BK-2001/);
+    await reminder.waitFor();
+    await page.reload(); await reminder.first().waitFor(); await page.waitForTimeout(1500);
+    eq(await reminder.count(), 1, "reminders");
+    await page.getByRole("button", { name: /ยืนยันว่าจะมา|ยืนยันการมา/ }).first().click();
+    eq((await h.until("BK-2001", (b) => b.status === "customer_confirmed")).status, "customer_confirmed", "status");
+  },
+  "ไม่ล้นจอที่ความกว้าง 320, 360, 390, 430": async (page, h) => {
+    const bad = [];
+    const check = async (where) => {
+      for (const width of [320, 360, 390, 430]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.waitForTimeout(80);
+        const r = await page.evaluate(() => {
+          const input = document.querySelector("#booking-date");
+          const card = input?.closest("section");
+          const dialog = document.querySelector("[role=dialog]");
+          return { page: document.documentElement.scrollWidth, gap: card ? card.getBoundingClientRect().right - input.getBoundingClientRect().right : 16, dialog: dialog ? dialog.scrollWidth - dialog.clientWidth : 0 };
+        });
+        if (r.page > width || r.gap < 12 || r.dialog > 0) bad.push(`${where}@${width} ${JSON.stringify(r)}`);
+      }
+    };
+    await h.state({}, "/");
+    const slot = page.locator('[aria-label^="ห้อง 1 "]'); await slot.first().waitFor({ state: "attached" });
+    await check("booking");
+    await page.getByRole("button", { name: "ระบุเวลาเอง" }).click(); await check("manual");
+    await page.goto(`${BASE}/bookings`); await page.getByRole("heading", { level: 1 }).waitFor(); await check("list");
+    await page.goto(`${BASE}/bookings/BK-1009`); await page.getByRole("timer").waitFor(); await check("detail");
+    await page.getByRole("button", { name: "เลื่อนวันเวลา" }).click(); await check("reschedule");
+    await page.goto(`${BASE}/staff`); await page.getByRole("button", { name: "รายละเอียด" }).first().waitFor(); await check("staff");
+    await page.getByRole("button", { name: "รายละเอียด" }).first().click(); await check("staff dialog");
+    eq(bad.join(" | "), "", "overflow");
+  },
   "ส่งคำขอแล้วเห็นผลลัพธ์ทันทีโดยไม่ต้องเลื่อนจอ": async (page, h) => {
     await h.state({}, "/"); await h.book(page, "14:00");
     await page.waitForTimeout(300);
